@@ -10,54 +10,76 @@ const byId = id => document.getElementById(id);
 const showErr = t => { const msg = byId('authMsg'); msg.className = 'alert alert-error'; msg.textContent = t; };
 const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
 const dashboard = role => role.toLowerCase() + '-dashboard.html';
+// Local demonstration accounts (not production authentication).
+const accounts = () => JSON.parse(localStorage.getItem('hf_accounts') || '[]');
+const normalize = email => email.trim().toLowerCase();
+const passwordHash = async password => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(password))), b => b.toString(16).padStart(2, '0')).join('');
+const finishRegistration = acc => {
+  const list = accounts();
+  if (list.some(a => a.email === acc.email)) return showErr('This email is already registered. Please log in.');
+  list.push(acc);
+  localStorage.setItem('hf_accounts', JSON.stringify(list));
+  sessionStorage.removeItem('hf_session');
+  sessionStorage.removeItem('hf_pending');
+  sessionStorage.setItem('hf_registered', JSON.stringify({email: acc.email, role: acc.role}));
+  location.href = 'index.html';
+};
+const page = location.pathname.split('/').pop();
+const requiredRole = {'patient-dashboard.html':'Patient','doctor-dashboard.html':'Doctor','admin-dashboard.html':'Admin','booking.html':'Patient','my-appointments.html':'Patient'}[page];
+if (requiredRole) {
+  const session = sessionStorage.getItem('hf_session');
+  if (!accounts().some(a => a.role === requiredRole && session === a.email + ' (' + a.role + ')')) location.replace('index.html');
+}
 if (byId('loginForm')) {
-  const savedAcc = JSON.parse(localStorage.getItem('hf_account') || 'null');
-  const activeSess = sessionStorage.getItem('hf_session');
-  if (activeSess) byId('storageStatus').textContent = 'Session: ' + activeSess;
-  else if (savedAcc) byId('storageStatus').textContent = 'Saved: ' + savedAcc.name + ' (' + savedAcc.role + ')';
-  byId('loginForm').onsubmit = e => {
+  const registered = JSON.parse(sessionStorage.getItem('hf_registered') || 'null');
+  sessionStorage.removeItem('hf_registered');
+  if (registered) {
+    byId('loginEmail').value = registered.email;
+    byId('loginRole').value = registered.role;
+    byId('signupBox').open = false;
+    byId('authMsg').className = 'alert alert-success';
+    byId('authMsg').textContent = 'Account created successfully. Please log in.';
+  }
+  byId('storageStatus').textContent = 'Create an account before logging in.';
+  byId('loginForm').onsubmit = async e => {
     e.preventDefault();
-    if (!emailOk(byId('loginEmail').value)) return showErr('Enter a valid email address.');
-    if (byId('loginPass').value.length < 6) return showErr('Password must be at least 6 characters.');
-    const email = byId('loginEmail').value.trim();
-    const role = byId('loginRole').value;
-    sessionStorage.setItem('hf_session', email + ' (' + role + ')');
-    location.href = dashboard(role);
+    const email = normalize(byId('loginEmail').value);
+    if (!emailOk(email)) return showErr('Enter a valid email address.');
+    const acc = accounts().find(a => a.email === email);
+    if (!acc) return showErr('No account found. Please sign up first.');
+    if (acc.role !== byId('loginRole').value) return showErr('Select your registered account role.');
+    if (acc.passwordHash !== await passwordHash(byId('loginPass').value)) return showErr('Incorrect password.');
+    sessionStorage.setItem('hf_session', acc.email + ' (' + acc.role + ')');
+    location.href = dashboard(acc.role);
   };
   byId('signupForm').onsubmit = e => e.preventDefault();
   document.querySelectorAll('#signupForm [data-role]').forEach(btn => {
-    btn.onclick = () => {
+    btn.onclick = async () => {
       if (byId('regName').value.trim().length < 2) return showErr('Enter your full name.');
-      if (!emailOk(byId('regEmail').value)) return showErr('Enter a valid email address.');
+      const email = normalize(byId('regEmail').value);
+      if (!emailOk(email)) return showErr('Enter a valid email address.');
+      if (accounts().some(a => a.email === email)) return showErr('This email is already registered. Please log in.');
       if (byId('regPhone').value.trim().length < 7) return showErr('Enter a valid phone number.');
       if (byId('regPass').value.length < 6) return showErr('Password must be at least 6 characters.');
-      const acc = {name: byId('regName').value.trim(), email: byId('regEmail').value.trim(), role: btn.dataset.role};
+      const acc = {name: byId('regName').value.trim(), email, role: btn.dataset.role, passwordHash: await passwordHash(byId('regPass').value)};
       if (acc.role !== 'Patient') {
         sessionStorage.setItem('hf_pending', JSON.stringify(acc));
         location.href = acc.role.toLowerCase() + '-signup.html';
-        return;
-      }
-      localStorage.setItem('hf_account', JSON.stringify(acc));
-      sessionStorage.setItem('hf_session', acc.email + ' (' + acc.role + ')');
-      location.href = dashboard(acc.role);
+      } else finishRegistration(acc);
     };
   });
 }
-// Additional registration details required for the two new pages.
 if (byId('detailsForm')) {
   const form = byId('detailsForm');
   const acc = JSON.parse(sessionStorage.getItem('hf_pending') || 'null');
-  if (!acc || acc.role !== form.dataset.role) location.replace('index.html');
+  if (!acc || acc.role !== form.dataset.role || !acc.passwordHash) location.replace('index.html');
   else form.onsubmit = e => {
     e.preventDefault();
     const inputs = [...form.querySelectorAll('input')];
     if (inputs.some(i => !i.value.trim())) return showErr('Please complete all account details.');
     if (byId('fee') && Number(byId('fee').value) < 0) return showErr('Enter a valid consultation fee.');
     acc.details = Object.fromEntries(inputs.map(i => [i.id, i.value.trim()]));
-    localStorage.setItem('hf_account', JSON.stringify(acc));
-    sessionStorage.setItem('hf_session', acc.email + ' (' + acc.role + ')');
-    sessionStorage.removeItem('hf_pending');
-    location.href = dashboard(acc.role);
+    finishRegistration(acc);
   };
 }
 if (byId('bookForm')) {
