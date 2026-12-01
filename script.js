@@ -1,401 +1,110 @@
-/* 1. THEME LOGIC */
-
-// Apply the saved theme when the page loads.
-function initTheme() {
-    if (localStorage.getItem('hf_dark') === '1') {
-        document.body.classList.add('dark-mode');
-    }
-}
-
-// Switch between light mode and dark mode.
-function toggleTheme() {
-    const isDark = document.body.classList.toggle('dark-mode');
-
-    localStorage.setItem('hf_dark', isDark ? '1' : '0');
-}
-
-// Connect the theme buttons on the current page.
-function setupThemeButtons() {
-    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
-        button.onclick = toggleTheme;
-    });
-}
-
-
-/* 2. GENERAL HELPER FUNCTIONS */
-
-// Get an HTML element using its ID.
-function byId(id) {
-    return document.getElementById(id);
-}
-
-// Display an error message on pages that contain the authentication message.
-function showErr(message) {
-    const msg = byId('authMsg');
-
-    if (msg) {
-        msg.className = 'alert alert-error';
-        msg.textContent = message;
-    }
-}
-
-// Check whether an email address has a valid basic format.
-function emailOk(value) {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
-}
-
-// Return the dashboard page for the selected account role.
-function dashboard(role) {
-    return role.toLowerCase() + '-dashboard.html';
-}
-
-// Get all registered accounts from local storage.
-function accounts() {
-    return JSON.parse(localStorage.getItem('hf_accounts') || '[]');
-}
-
-// Remove extra spaces and make an email lowercase.
-function normalize(email) {
-    return email.trim().toLowerCase();
-}
-
-// Convert a password into a SHA-256 hash for this local demonstration.
-async function passwordHash(password) {
-    const data = new TextEncoder().encode(password);
-    const hash = await crypto.subtle.digest('SHA-256', data);
-
-    return Array.from(new Uint8Array(hash))
-        .map(byte => byte.toString(16).padStart(2, '0'))
-        .join('');
-}
-
-
-/* 3. REGISTRATION LOGIC */
-
-// Save a new account and prepare the user to log in.
-function finishRegistration(account) {
-    const list = accounts();
-
-    if (list.some(savedAccount => savedAccount.email === account.email)) {
-        showErr('This email is already registered. Please log in.');
-        return;
-    }
-
-    list.push(account);
-
-    localStorage.setItem('hf_accounts', JSON.stringify(list));
-
-    sessionStorage.removeItem('hf_session');
-    sessionStorage.removeItem('hf_pending');
-
-    sessionStorage.setItem(
-        'hf_registered',
-        JSON.stringify({
-            email: account.email,
-            role: account.role
-        })
-    );
-
-    location.href = 'index.html';
-}
-
-// Handle the additional information required for doctor and admin accounts.
-function setupDetailsForm() {
-    const form = byId('detailsForm');
-
-    if (!form) {
-        return;
-    }
-
-    const account = JSON.parse(sessionStorage.getItem('hf_pending') || 'null');
-
-    if (!account || account.role !== form.dataset.role || !account.passwordHash) {
-        location.replace('index.html');
-        return;
-    }
-
-    form.onsubmit = event => {
-        event.preventDefault();
-
-        const inputs = [...form.querySelectorAll('input')];
-
-        if (inputs.some(input => !input.value.trim())) {
-            showErr('Please complete all account details.');
-            return;
-        }
-
-        if (byId('fee') && Number(byId('fee').value) < 0) {
-            showErr('Enter a valid consultation fee.');
-            return;
-        }
-
-        account.details = Object.fromEntries(
-            inputs.map(input => [input.id, input.value.trim()])
-        );
-
-        finishRegistration(account);
-    };
-}
-
-
-/* 4. LOGIN LOGIC */
-
-// Check the account information and open the correct dashboard.
-function setupLoginForm() {
-    const loginForm = byId('loginForm');
-
-    if (!loginForm) {
-        return;
-    }
-
-    const registered = JSON.parse(sessionStorage.getItem('hf_registered') || 'null');
-
-    sessionStorage.removeItem('hf_registered');
-
-    if (registered) {
-        byId('loginEmail').value = registered.email;
-        byId('loginRole').value = registered.role;
-        byId('signupBox').open = false;
-
-        byId('authMsg').className = 'alert alert-success';
-        byId('authMsg').textContent = 'Account created successfully. Please log in.';
-    }
-
-    byId('storageStatus').textContent = 'Create an account before logging in.';
-
-    loginForm.onsubmit = async event => {
-        event.preventDefault();
-
-        const email = normalize(byId('loginEmail').value);
-
-        if (!emailOk(email)) {
-            showErr('Enter a valid email address.');
-            return;
-        }
-
-        const account = accounts().find(savedAccount => savedAccount.email === email);
-
-        if (!account) {
-            showErr('No account found. Please sign up first.');
-            return;
-        }
-
-        if (account.role !== byId('loginRole').value) {
-            showErr('Select your registered account role.');
-            return;
-        }
-
-        const enteredPassword = await passwordHash(byId('loginPass').value);
-
-        if (account.passwordHash !== enteredPassword) {
-            showErr('Incorrect password.');
-            return;
-        }
-
-        sessionStorage.setItem(
-            'hf_session',
-            account.email + ' (' + account.role + ')'
-        );
-
-        location.href = dashboard(account.role);
-    };
-}
-
-
-/* 5. SIGN UP LOGIC */
-
-// Handle the sign-up buttons for patients, doctors, and admins.
-function setupSignupForm() {
-    const signupForm = byId('signupForm');
-
-    if (!signupForm) {
-        return;
-    }
-
-    signupForm.onsubmit = event => event.preventDefault();
-
-    document.querySelectorAll('#signupForm [data-role]').forEach(button => {
-        button.onclick = async () => {
-            if (byId('regName').value.trim().length < 2) {
-                showErr('Enter your full name.');
-                return;
-            }
-
-            const email = normalize(byId('regEmail').value);
-
-            if (!emailOk(email)) {
-                showErr('Enter a valid email address.');
-                return;
-            }
-
-            if (accounts().some(account => account.email === email)) {
-                showErr('This email is already registered. Please log in.');
-                return;
-            }
-
-            if (byId('regPhone').value.trim().length < 7) {
-                showErr('Enter a valid phone number.');
-                return;
-            }
-
-            if (byId('regPass').value.length < 6) {
-                showErr('Password must be at least 6 characters.');
-                return;
-            }
-
-            const account = {
-                name: byId('regName').value.trim(),
-                email: email,
-                role: button.dataset.role,
-                passwordHash: await passwordHash(byId('regPass').value)
-            };
-
-            if (account.role !== 'Patient') {
-                sessionStorage.setItem('hf_pending', JSON.stringify(account));
-
-                location.href = account.role.toLowerCase() + '-signup.html';
-            } else {
-                finishRegistration(account);
-            }
-        };
-    });
-}
-
-
-/* 6. PAGE ACCESS CONTROL */
-
-// Make sure protected pages are opened by the correct account role.
-function checkPageAccess() {
-    const page = location.pathname.split('/').pop();
-
-    const requiredRole = {
-        'patient-dashboard.html': 'Patient',
-        'doctor-dashboard.html': 'Doctor',
-        'admin-dashboard.html': 'Admin',
-        'booking.html': 'Patient',
-        'my-appointments.html': 'Patient'
-    }[page];
-
-    if (!requiredRole) {
-        return;
-    }
-
-    const session = sessionStorage.getItem('hf_session');
-
-    const hasAccess = accounts().some(account => {
-        return account.role === requiredRole &&
-            session === account.email + ' (' + account.role + ')';
-    });
-
-    if (!hasAccess) {
-        location.replace('index.html');
-    }
-}
-
-
-/* 7. APPOINTMENT BOOKING LOGIC */
-
-// Set up the doctor, date, and available time slots on the booking page.
-function setupBookingForm() {
-    const bookForm = byId('bookForm');
-
-    if (!bookForm) {
-        return;
-    }
-
-    const doctor = byId('doc');
-    const date = byId('date');
-    const msgBox = byId('msgBox');
-    const lastBookingInfo = byId('lastBookingInfo');
-
-    const selectedDoctor = new URLSearchParams(location.search).get('doctor');
-
-    if ([...doctor.options].some(option => option.value === selectedDoctor)) {
-        doctor.value = selectedDoctor;
-    }
-
-    const lastBooking = sessionStorage.getItem('hakimflow_last_booking') ||
-        localStorage.getItem('hakimflow_last_booking');
-
-    if (lastBooking) {
-        lastBookingInfo.textContent = 'Last booking: ' + lastBooking;
-    }
-
-    let selectedSlot = '';
-
-    // Allow the user to select an available time slot.
-    document.querySelectorAll('.slot').forEach(button => {
-        button.onclick = () => {
-            if (button.dataset.booked) {
-                msgBox.className = 'alert alert-error';
-                msgBox.textContent = '10:00 AM is already booked.';
-                return;
-            }
-
-            msgBox.className = 'alert hidden';
-
-            document.querySelectorAll('.slot').forEach(slot => {
-                slot.classList.remove('selected');
-            });
-
-            button.classList.add('selected');
-            selectedSlot = button.textContent;
-        };
-    });
-
-    // Validate the booking form and save the appointment summary.
-    bookForm.onsubmit = event => {
-        event.preventDefault();
-
-        function showBookingError(message) {
-            msgBox.className = 'alert alert-error';
-            msgBox.textContent = message;
-        }
-
-        if (!doctor.value) {
-            showBookingError('Please choose a doctor.');
-            return;
-        }
-
-        if (!date.value) {
-            showBookingError('Please choose a date.');
-            return;
-        }
-
-        if (!selectedSlot) {
-            showBookingError('Please choose an available time slot.');
-            return;
-        }
-
-        const doctorName = doctor.selectedOptions[0].textContent
-            .split('—')[0]
-            .trim();
-
-        const summary = doctorName + ' on ' + date.value + ' at ' + selectedSlot;
-
-        localStorage.setItem('hakimflow_last_booking', summary);
-        sessionStorage.setItem('hakimflow_last_booking', summary);
-
-        lastBookingInfo.textContent = 'Last booking: ' + summary;
-
-        msgBox.className = 'alert alert-success';
-        msgBox.textContent = '✓ Booked: ' + summary;
-    };
-}
-
-
-/* 8. INITIALIZE THE WEBSITE */
-
-// Run the shared setup functions after the HTML page has loaded.
-document.addEventListener('DOMContentLoaded', () => {
-    initTheme();
-    setupThemeButtons();
-
-    checkPageAccess();
-
-    setupLoginForm();
-    setupSignupForm();
-    setupDetailsForm();
-
-    setupBookingForm();
+// Shared theme (existing logic, now used on every page).
+if (localStorage.getItem('hf_dark') === '1') document.body.classList.add('dark-mode');
+document.querySelectorAll('[data-theme-toggle]').forEach(btn => {
+  btn.onclick = () => {
+    const dark = document.body.classList.toggle('dark-mode');
+    localStorage.setItem('hf_dark', dark ? '1' : '0');
+  };
 });
+const byId = id => document.getElementById(id);
+const showErr = t => { const msg = byId('authMsg'); msg.className = 'alert alert-error'; msg.textContent = t; };
+const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
+const dashboard = role => role.toLowerCase() + '-dashboard.html';
+// Local demonstration accounts (not production authentication).
+const accounts = () => JSON.parse(localStorage.getItem('hf_accounts') || '[]');
+const normalize = email => email.trim().toLowerCase();
+const passwordHash = async password => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(password))), b => b.toString(16).padStart(2, '0')).join('');
+const finishRegistration = acc => {
+  const list = accounts();
+  if (list.some(a => a.email === acc.email)) return showErr('This email is already registered. Please log in.');
+  list.push(acc);
+  localStorage.setItem('hf_accounts', JSON.stringify(list));
+  sessionStorage.removeItem('hf_session');
+  sessionStorage.removeItem('hf_pending');
+  sessionStorage.setItem('hf_registered', JSON.stringify({email: acc.email, role: acc.role}));
+  location.href = 'index.html';
+};
+const page = location.pathname.split('/').pop();
+const requiredRole = {'patient-dashboard.html':'Patient','doctor-dashboard.html':'Doctor','admin-dashboard.html':'Admin','booking.html':'Patient','my-appointments.html':'Patient'}[page];
+if (requiredRole) {
+  const session = sessionStorage.getItem('hf_session');
+  if (!accounts().some(a => a.role === requiredRole && session === a.email + ' (' + a.role + ')')) location.replace('index.html');
+}
+if (byId('loginForm')) {
+  const registered = JSON.parse(sessionStorage.getItem('hf_registered') || 'null');
+  sessionStorage.removeItem('hf_registered');
+  if (registered) {
+    byId('loginEmail').value = registered.email;
+    byId('loginRole').value = registered.role;
+    byId('signupBox').open = false;
+    byId('authMsg').className = 'alert alert-success';
+    byId('authMsg').textContent = 'Account created successfully. Please log in.';
+  }
+  byId('storageStatus').textContent = 'Create an account before logging in.';
+  byId('loginForm').onsubmit = async e => {
+    e.preventDefault();
+    const email = normalize(byId('loginEmail').value);
+    if (!emailOk(email)) return showErr('Enter a valid email address.');
+    const acc = accounts().find(a => a.email === email);
+    if (!acc) return showErr('No account found. Please sign up first.');
+    if (acc.role !== byId('loginRole').value) return showErr('Select your registered account role.');
+    if (acc.passwordHash !== await passwordHash(byId('loginPass').value)) return showErr('Incorrect password.');
+    sessionStorage.setItem('hf_session', acc.email + ' (' + acc.role + ')');
+    location.href = dashboard(acc.role);
+  };
+  byId('signupForm').onsubmit = e => e.preventDefault();
+  document.querySelectorAll('#signupForm [data-role]').forEach(btn => {
+    btn.onclick = async () => {
+      if (byId('regName').value.trim().length < 2) return showErr('Enter your full name.');
+      const email = normalize(byId('regEmail').value);
+      if (!emailOk(email)) return showErr('Enter a valid email address.');
+      if (accounts().some(a => a.email === email)) return showErr('This email is already registered. Please log in.');
+      if (byId('regPhone').value.trim().length < 7) return showErr('Enter a valid phone number.');
+      if (byId('regPass').value.length < 6) return showErr('Password must be at least 6 characters.');
+      const acc = {name: byId('regName').value.trim(), email, role: btn.dataset.role, passwordHash: await passwordHash(byId('regPass').value)};
+      if (acc.role !== 'Patient') {
+        sessionStorage.setItem('hf_pending', JSON.stringify(acc));
+        location.href = acc.role.toLowerCase() + '-signup.html';
+      } else finishRegistration(acc);
+    };
+  });
+}
+if (byId('detailsForm')) {
+  const form = byId('detailsForm');
+  const acc = JSON.parse(sessionStorage.getItem('hf_pending') || 'null');
+  if (!acc || acc.role !== form.dataset.role || !acc.passwordHash) location.replace('index.html');
+  else form.onsubmit = e => {
+    e.preventDefault();
+    const inputs = [...form.querySelectorAll('input')];
+    if (inputs.some(i => !i.value.trim())) return showErr('Please complete all account details.');
+    if (byId('fee') && Number(byId('fee').value) < 0) return showErr('Enter a valid consultation fee.');
+    acc.details = Object.fromEntries(inputs.map(i => [i.id, i.value.trim()]));
+    finishRegistration(acc);
+  };
+}
+if (byId('bookForm')) {
+  const doc = byId('doc'), date = byId('date'), msgBox = byId('msgBox'), lastBookingInfo = byId('lastBookingInfo');
+  const selectedDoctor = new URLSearchParams(location.search).get('doctor');
+  if ([...doc.options].some(o => o.value === selectedDoctor)) doc.value = selectedDoctor;
+  const last = sessionStorage.getItem('hakimflow_last_booking') || localStorage.getItem('hakimflow_last_booking');
+  if (last) lastBookingInfo.textContent = 'Last booking: ' + last;
+  let slot = '';
+  document.querySelectorAll('.slot').forEach(b => b.onclick = () => {
+    if (b.dataset.booked) { msgBox.className = 'alert alert-error'; msgBox.textContent = '10:00 AM is already booked.'; return; }
+    msgBox.className = 'alert hidden';
+    document.querySelectorAll('.slot').forEach(s => s.classList.remove('selected'));
+    b.classList.add('selected'); slot = b.textContent;
+  });
+  byId('bookForm').onsubmit = e => {
+    e.preventDefault();
+    const error = t => { msgBox.className = 'alert alert-error'; msgBox.textContent = t; };
+    if (!doc.value) return error('Please choose a doctor.');
+    if (!date.value) return error('Please choose a date.');
+    if (!slot) return error('Please choose an available time slot.');
+    const summary = doc.selectedOptions[0].textContent.split('—')[0].trim() + ' on ' + date.value + ' at ' + slot;
+    localStorage.setItem('hakimflow_last_booking', summary);
+    sessionStorage.setItem('hakimflow_last_booking', summary);
+    lastBookingInfo.textContent = 'Last booking: ' + summary;
+    msgBox.className = 'alert alert-success'; msgBox.textContent = '✓ Booked: ' + summary;
+  };
+}
