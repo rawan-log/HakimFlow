@@ -1,97 +1,114 @@
 <!DOCTYPE html>
 <html lang="en">
- <head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width, initial-scale=1" name="viewport"/>
-  <title>
-   Cardiology - HakimFlow
-  </title>
-  <link href="style.css" rel="stylesheet"/>
-  <script defer="" src="script.js">
-  </script>
- </head>
- <body>
-  <header class="navbar">
-   <div class="navbar-inner">
-    <a class="brand" href="index.html">
-     <span aria-label="HakimFlow heartbeat logo" class="brand-logo">
-      <svg aria-hidden="true" role="img" viewbox="0 0 48 48">
-       <path d="M24 42S5 30.5 5 17.5C5 9.8 14.2 5.5 20.2 12L24 16l3.8-4C33.8 5.5 43 9.8 43 17.5 43 30.5 24 42 24 42Z" fill="white">
-       </path>
-       <path d="M8 24h8l4-7 6 15 5-9h9" fill="none" stroke="#b91c2c" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8">
-       </path>
-      </svg>
-     </span>
-     HakimFlow
-    </a>
-    <nav class="nav-links">
-     <a href="index.html">
-      Sign Up
-     </a>
-     <a href="patient-dashboard.html">
-      Patient Dashboard
-     </a>
-     <a aria-current="page" class="active" href="doctors.html">
-      Doctors
-     </a>
-     <a href="booking.html">
-      Book Appointment
-     </a>
-     <a href="my-appointments.html">
-      My Appointments
-     </a>
-     <button class="btn btn-outline btn-sm" data-theme-toggle="" type="button">
-      Light / Dark
-     </button>
-    </nav>
-   </div>
-  </header>
-  <main class="container">
-   <div class="page-head">
-    <div>
-     <h1>
-      Cardiology
-     </h1>
-     <p class="muted">
-      Browse doctors in this specialty.
-     </p>
-    </div>
-    <a class="btn btn-outline btn-sm" href="doctors.html">
-     Back to doctors
-    </a>
-   </div>
-   <div class="grid grid-2">
-    <article class="card">
-     <div class="row mb">
-      <div class="avatar">
-       OM
-      </div>
-      <div>
-       <h3>
-        Dr. Omar El-Masry
-       </h3>
-       <span class="badge badge-role">
-        Cardiology
-       </span>
-      </div>
-     </div>
-     <p class="muted small">
-      14 yrs experience · Fee: 450 EGP · Sat – Thu
-     </p>
-     <div class="row">
-      <a class="btn btn-outline btn-sm" href="doctor-omar.html">
-       View Profile
-      </a>
-      <a class="btn btn-primary btn-sm" href="booking.html?doctor=omar">
-       Book
-      </a>
-     </div>
-    </article>
-   </div>
-  </main>
-  <footer class="footer">
-   HakimFlow · Information Systems Analysis and Design
-  </footer>
- </body>
-</html>
+    <head>
+        <meta charset="utf-8">
+        <meta content="width=device-width, initial-scale=1" name="viewport">
+        <title>
+            Cardiology - HakimFlow
+        </title>
+        <link href="style.css" rel="stylesheet">
+        <script defer src="script.js">
+        </script>
+    </head>
 
+    <body>
+        <header class="navbar">
+            <div class="navbar-inner">
+                <a class="brand" href="index.html">
+                    <img
+                        src="images/heartbeat-logo.png"
+                        alt="HakimFlow Logo"
+                        class="brand-logo"
+                        width="38"
+                        height="38"
+                    >
+                    <span>
+                        HakimFlow
+                    </span>
+                </a>
+
+                <nav class="nav-links">
+                    <a href="index.html">
+                        Sign Up
+                    </a>
+                    <a href="patient-dashboard.html">
+                        Patient Dashboard
+                    </a>
+                    <a
+                        aria-current="page"
+                        class="active"
+                        href="doctors.html"
+                    >
+                        Doctors
+                    </a>
+                    <a href="booking.html">
+                        Book Appointment
+                    </a>
+                    <a href="my-appointments.html">
+                        My Appointments
+                    </a>
+                    <button
+                        class="btn btn-outline btn-sm"
+                        data-theme-toggle
+                        type="button"
+                    >
+                        Light / Dark
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <main class="container">
+            <div class="page-head">
+                <div>
+                    <h1>
+                        Cardiology
+                    </h1>
+
+                    <p class="muted">
+                        Browse doctors in this specialty.
+                    </p>
+                </div>
+                <a class="btn btn-outline btn-sm" href="doctors.html">
+                    Back to doctors
+                </a>
+            </div>
+
+            <div class="grid grid-2">
+                <article class="card">
+                    <div class="row mb">
+                        <div class="avatar">
+                            OM
+                        </div>
+
+                        <div>
+                            <h3>
+                                Dr. Omar El-Masry
+                            </h3>
+                            <span class="badge badge-role">
+                                Cardiology
+                            </span>
+                        </div>
+                    </div>
+
+                    <p class="muted small">
+                        14 yrs experience · Fee: 450 EGP · Sat – Thu
+                    </p>
+
+                    <div class="row">
+                        <a class="btn btn-outline btn-sm" href="doctor-omar.html">
+                            View Profile
+                        </a>
+                        <a class="btn btn-primary btn-sm" href="booking.html?doctor=omar">
+                            Book
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </main>
+
+        <footer class="footer">
+            HakimFlow · Information Systems Analysis and Design
+        </footer>
+    </body>
+</html>

@@ -1,142 +1,180 @@
 <!DOCTYPE html>
 <html lang="en">
- <head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width, initial-scale=1" name="viewport"/>
-  <title>
-   Book Appointment - HakimFlow
-  </title>
-  <link href="style.css" rel="stylesheet"/>
-  <script defer="" src="script.js">
-  </script>
- </head>
- <body>
-  <header class="navbar">
-   <div class="navbar-inner">
-    <a class="brand" href="index.html">
-     <span aria-label="HakimFlow heartbeat logo" class="brand-logo">
-      <svg aria-hidden="true" role="img" viewbox="0 0 48 48">
-       <path d="M24 42S5 30.5 5 17.5C5 9.8 14.2 5.5 20.2 12L24 16l3.8-4C33.8 5.5 43 9.8 43 17.5 43 30.5 24 42 24 42Z" fill="white">
-       </path>
-       <path d="M8 24h8l4-7 6 15 5-9h9" fill="none" stroke="#b91c2c" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8">
-       </path>
-      </svg>
-     </span>
-     HakimFlow
-    </a>
-    <nav class="nav-links">
-     <a href="index.html">
-      Sign Up
-     </a>
-     <a href="patient-dashboard.html">
-      Patient Dashboard
-     </a>
-     <a href="doctors.html">
-      Doctors
-     </a>
-     <a aria-current="page" class="active" href="booking.html">
-      Book Appointment
-     </a>
-     <a href="my-appointments.html">
-      My Appointments
-     </a>
-     <button class="btn btn-outline btn-sm" data-theme-toggle="" type="button">
-      Light / Dark
-     </button>
-    </nav>
-   </div>
-  </header>
-  <main class="container">
-   <div class="page-head">
-    <div>
-     <h1>
-      Book an appointment
-     </h1>
-     <p class="muted">
-      Select a doctor, date, and open time slot.
-     </p>
-    </div>
-   </div>
-   <div class="alert hidden" id="msgBox">
-   </div>
-   <form class="two-col" id="bookForm" novalidate="">
-    <section class="card">
-     <div class="form-group">
-      <label for="doc">
-       1. Doctor
-      </label>
-      <select id="doc">
-       <option value="">
-        Select a doctor
-       </option>
-       <option value="omar">
-        Dr. Omar El-Masry — Cardiology (450 EGP)
-       </option>
-       <option value="habiba">
-        Dr. Habiba Tarek — Dermatology (350 EGP)
-       </option>
-       <option value="tarek">
-        Dr. Tarek Kamel — Pediatrics (300 EGP)
-       </option>
-       <option value="mona">
-        Dr. Mona Salem — Orthopedics (400 EGP)
-       </option>
-      </select>
-     </div>
-     <div class="form-group">
-      <label for="date">
-       2. Date
-      </label>
-      <input id="date" placeholder="" type="date"/>
-     </div>
-     <div class="form-group">
-      <label>
-       3. Time slot
-       <span class="muted small">
-        (10:00 AM is booked)
-       </span>
-      </label>
-      <div class="slots">
-       <button class="slot booked" data-booked="1" type="button">
-        10:00 AM
-       </button>
-       <button class="slot" type="button">
-        10:30 AM
-       </button>
-       <button class="slot" type="button">
-        11:00 AM
-       </button>
-       <button class="slot" type="button">
-        11:30 AM
-       </button>
-      </div>
-     </div>
-     <div class="form-group">
-      <label for="reason">
-       4. Reason for visit
-      </label>
-      <textarea id="reason" placeholder="Briefly describe your visit reason" rows="2"></textarea>
-     </div>
-    </section>
-    <aside class="card">
-     <h3>
-      Confirm booking
-     </h3>
-     <p class="storage-note" id="lastBookingInfo">
-      No saved booking yet.
-     </p>
-     <button class="btn btn-primary btn-block mt">
-      Confirm appointment
-     </button>
-     <a class="btn btn-outline btn-sm" href="my-appointments.html">
-      My appointments
-     </a>
-    </aside>
-   </form>
-  </main>
-  <footer class="footer">
-   HakimFlow · Information Systems Analysis and Design
-  </footer>
- </body>
-</html>
+    <head>
+        <meta charset="utf-8">
+        <meta content="width=device-width, initial-scale=1" name="viewport">
+        <title>
+            Book Appointment - HakimFlow
+        </title>
+        <link href="style.css" rel="stylesheet">
+        <script defer src="script.js">
+        </script>
+    </head>
 
+    <body>
+        <header class="navbar">
+            <div class="navbar-inner">
+                <a class="brand" href="index.html">
+                    <img
+                        src="images/heartbeat-logo.png"
+                        alt="HakimFlow Logo"
+                        class="brand-logo"
+                        width="38"
+                        height="38"
+                    >
+                    <span>
+                        HakimFlow
+                    </span>
+                </a>
+
+                <nav class="nav-links">
+                    <a href="index.html">
+                        Sign Up
+                    </a>
+                    <a href="patient-dashboard.html">
+                        Patient Dashboard
+                    </a>
+                    <a href="doctors.html">
+                        Doctors
+                    </a>
+                    <a
+                        aria-current="page"
+                        class="active"
+                        href="booking.html"
+                    >
+                        Book Appointment
+                    </a>
+                    <a href="my-appointments.html">
+                        My Appointments
+                    </a>
+                    <button
+                        class="btn btn-outline btn-sm"
+                        data-theme-toggle
+                        type="button"
+                    >
+                        Light / Dark
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <main class="container">
+            <div class="page-head">
+                <div>
+                    <h1>
+                        Book an appointment
+                    </h1>
+
+                    <p class="muted">
+                        Select a doctor, date, and open time slot.
+                    </p>
+                </div>
+            </div>
+
+            <div class="alert hidden" id="msgBox">
+            </div>
+
+            <form
+                class="two-col"
+                id="bookForm"
+                novalidate
+            >
+                <section class="card">
+                    <div class="form-group">
+                        <label for="doc">
+                            1. Doctor
+                        </label>
+                        <select id="doc">
+                            <option value="">
+                                Select a doctor
+                            </option>
+                            <option value="omar">
+                                Dr. Omar El-Masry — Cardiology (450 EGP)
+                            </option>
+                            <option value="habiba">
+                                Dr. Habiba Tarek — Dermatology (350 EGP)
+                            </option>
+                            <option value="tarek">
+                                Dr. Tarek Kamel — Pediatrics (300 EGP)
+                            </option>
+                            <option value="mona">
+                                Dr. Mona Salem — Orthopedics (400 EGP)
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date">
+                            2. Date
+                        </label>
+                        <input
+                            id="date"
+                            placeholder=""
+                            type="date"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            3. Time slot
+                            <span class="muted small">
+                                (10:00 AM is booked)
+                            </span>
+                        </label>
+
+                        <div class="slots">
+                            <button
+                                class="slot booked"
+                                data-booked="1"
+                                type="button"
+                            >
+                                10:00 AM
+                            </button>
+                            <button class="slot" type="button">
+                                10:30 AM
+                            </button>
+                            <button class="slot" type="button">
+                                11:00 AM
+                            </button>
+                            <button class="slot" type="button">
+                                11:30 AM
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reason">
+                            4. Reason for visit
+                        </label>
+                        <textarea
+                            id="reason"
+                            placeholder="Briefly describe your visit reason"
+                            rows="2"
+                        >
+                        </textarea>
+                    </div>
+                </section>
+
+                <aside class="card">
+                    <h3>
+                        Confirm booking
+                    </h3>
+
+                    <p class="storage-note" id="lastBookingInfo">
+                        No saved booking yet.
+                    </p>
+                    <button class="btn btn-primary btn-block mt">
+                        Confirm appointment
+                    </button>
+                    <a class="btn btn-outline btn-sm" href="my-appointments.html">
+                        My appointments
+                    </a>
+                </aside>
+            </form>
+        </main>
+
+        <footer class="footer">
+            HakimFlow · Information Systems Analysis and Design
+        </footer>
+    </body>
+</html>

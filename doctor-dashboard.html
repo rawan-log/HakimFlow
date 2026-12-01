@@ -1,164 +1,179 @@
 <!DOCTYPE html>
 <html lang="en">
- <head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width, initial-scale=1" name="viewport"/>
-  <title>
-   Doctor Dashboard - HakimFlow
-  </title>
-  <link href="style.css" rel="stylesheet"/>
-  <script defer="" src="script.js">
-  </script>
- </head>
- <body>
-  <header class="navbar">
-   <div class="navbar-inner">
-    <a class="brand" href="index.html">
-     <span aria-label="HakimFlow heartbeat logo" class="brand-logo">
-      <svg aria-hidden="true" role="img" viewbox="0 0 48 48">
-       <path d="M24 42S5 30.5 5 17.5C5 9.8 14.2 5.5 20.2 12L24 16l3.8-4C33.8 5.5 43 9.8 43 17.5 43 30.5 24 42 24 42Z" fill="white">
-       </path>
-       <path d="M8 24h8l4-7 6 15 5-9h9" fill="none" stroke="#b91c2c" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8">
-       </path>
-      </svg>
-     </span>
-     HakimFlow
-    </a>
-    <nav class="nav-links">
-     <a href="index.html">
-      Sign Up
-     </a>
-     <a aria-current="page" class="active" href="doctor-dashboard.html">
-      Doctor Dashboard
-     </a>
-     <button class="btn btn-outline btn-sm" data-theme-toggle="" type="button">
-      Light / Dark
-     </button>
-    </nav>
-   </div>
-  </header>
-  <main class="container">
-   <div class="page-head">
-    <div>
-     <h1>
-      Daily appointment schedule
-     </h1>
-     <p class="muted">
-      Dr. Omar El-Masry · Cardiology · Nov 28, 2026
-     </p>
-    </div>
-    <input type="date" value="2026-11-28"/>
-   </div>
-   <section class="card mb">
-    <h2>
-     Schedule
-    </h2>
-    <div class="table-wrap">
-     <table>
-      <thead>
-       <tr>
-        <th>
-         Time
-        </th>
-        <th>
-         Patient
-        </th>
-        <th>
-         Phone
-        </th>
-        <th>
-         Reason
-        </th>
-        <th>
-         Status
-        </th>
-       </tr>
-      </thead>
-      <tbody>
-       <tr>
-        <td>
-         09:30 AM
-        </td>
-        <td>
-         Mahmoud Nabil
-        </td>
-        <td>
-         0100-111-2233
-        </td>
-        <td>
-         Routine ECG check
-        </td>
-        <td>
-         <span class="badge badge-role">
-          Completed
-         </span>
-        </td>
-       </tr>
-       <tr>
-        <td>
-         10:00 AM
-        </td>
-        <td>
-         Heba Youssef
-        </td>
-        <td>
-         0111-444-5566
-        </td>
-        <td>
-         Post-procedure follow-up
-        </td>
-        <td>
-         <span class="badge badge-success">
-          Confirmed
-         </span>
-        </td>
-       </tr>
-       <tr>
-        <td>
-         10:30 AM
-        </td>
-        <td>
-         Sara Ahmed
-        </td>
-        <td>
-         0100-555-0192
-        </td>
-        <td>
-         Chest palpitations
-        </td>
-        <td>
-         <span class="badge badge-success">
-          Confirmed
-         </span>
-        </td>
-       </tr>
-       <tr>
-        <td>
-         11:00 AM
-        </td>
-        <td>
-         —
-        </td>
-        <td>
-         —
-        </td>
-        <td>
-         Open time slot
-        </td>
-        <td>
-         <span class="badge badge-warn">
-          Available
-         </span>
-        </td>
-       </tr>
-      </tbody>
-     </table>
-    </div>
-   </section>
-  </main>
-  <footer class="footer">
-   HakimFlow · Information Systems Analysis and Design
-  </footer>
- </body>
-</html>
+    <head>
+        <meta charset="utf-8">
+        <meta content="width=device-width, initial-scale=1" name="viewport">
+        <title>
+            Doctor Dashboard - HakimFlow
+        </title>
+        <link href="style.css" rel="stylesheet">
+        <script defer src="script.js">
+        </script>
+    </head>
 
+    <body>
+        <header class="navbar">
+            <div class="navbar-inner">
+                <a class="brand" href="index.html">
+                    <img
+                        src="images/heartbeat-logo.png"
+                        alt="HakimFlow Logo"
+                        class="brand-logo"
+                        width="38"
+                        height="38"
+                    >
+                    <span>
+                        HakimFlow
+                    </span>
+                </a>
+
+                <nav class="nav-links">
+                    <a href="index.html">
+                        Sign Up
+                    </a>
+                    <a
+                        aria-current="page"
+                        class="active"
+                        href="doctor-dashboard.html"
+                    >
+                        Doctor Dashboard
+                    </a>
+                    <button
+                        class="btn btn-outline btn-sm"
+                        data-theme-toggle
+                        type="button"
+                    >
+                        Light / Dark
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <main class="container">
+            <div class="page-head">
+                <div>
+                    <h1>
+                        Daily appointment schedule
+                    </h1>
+
+                    <p class="muted">
+                        Dr. Omar El-Masry · Cardiology · Nov 28, 2026
+                    </p>
+                </div>
+                <input type="date" value="2026-11-28">
+            </div>
+
+            <section class="card mb">
+                <h2>
+                    Schedule
+                </h2>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>
+                                    Time
+                                </th>
+                                <th>
+                                    Patient
+                                </th>
+                                <th>
+                                    Phone
+                                </th>
+                                <th>
+                                    Reason
+                                </th>
+                                <th>
+                                    Status
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    09:30 AM
+                                </td>
+                                <td>
+                                    Mahmoud Nabil
+                                </td>
+                                <td>
+                                    0100-111-2233
+                                </td>
+                                <td>
+                                    Routine ECG check
+                                </td>
+                                <td>
+                                    <span class="badge badge-role">
+                                        Completed
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    10:00 AM
+                                </td>
+                                <td>
+                                    Heba Youssef
+                                </td>
+                                <td>
+                                    0111-444-5566
+                                </td>
+                                <td>
+                                    Post-procedure follow-up
+                                </td>
+                                <td>
+                                    <span class="badge badge-success">
+                                        Confirmed
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    10:30 AM
+                                </td>
+                                <td>
+                                    Sara Ahmed
+                                </td>
+                                <td>
+                                    0100-555-0192
+                                </td>
+                                <td>
+                                    Chest palpitations
+                                </td>
+                                <td>
+                                    <span class="badge badge-success">
+                                        Confirmed
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    11:00 AM
+                                </td>
+                                <td>
+                                    —
+                                </td>
+                                <td>
+                                    —
+                                </td>
+                                <td>
+                                    Open time slot
+                                </td>
+                                <td>
+                                    <span class="badge badge-warn">
+                                        Available
+                                    </span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            HakimFlow · Information Systems Analysis and Design
+        </footer>
+    </body>
+</html>

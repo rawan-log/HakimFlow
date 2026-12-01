@@ -126,16 +126,6 @@ p {
   text-decoration: none;
 }
 
-.brand-logo {
-  background: var(--primary);
-  color: #fff;
-  width: 32px;
-  height: 32px;
-  border-radius: 9px;
-  display: grid;
-  place-items: center;
-}
-
 .nav-links {
   display: flex;
   gap: .35rem;
@@ -579,18 +569,11 @@ body.dark-mode .btn-primary:hover {
 }
 
 
-/* Heartbeat logo */
+/* Heartbeat logo (PNG image) */
 .brand-logo {
     width: 38px;
     height: 38px;
-    border-radius: 10px;
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
-}
-
-.brand-logo svg {
-    width: 29px;
-    height: 29px;
+    object-fit: contain;
     display: block;
+    flex-shrink: 0;
 }
