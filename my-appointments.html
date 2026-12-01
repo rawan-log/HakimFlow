@@ -1,23 +1,226 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>My Appointments - HakimFlow</title><link rel="stylesheet" href="style.css"><script src="script.js" defer></script></head>
-<body>
-<header class="navbar"><div class="navbar-inner"><a class="brand" href="index.html"><span class="brand-logo" aria-label="HakimFlow heartbeat logo">
-    <svg viewBox="0 0 48 48" role="img" aria-hidden="true">
-        <path d="M24 42S5 30.5 5 17.5C5 9.8 14.2 5.5 20.2 12L24 16l3.8-4C33.8 5.5 43 9.8 43 17.5 43 30.5 24 42 24 42Z" fill="white"/>
-        <path d="M8 24h8l4-7 6 15 5-9h9" fill="none" stroke="#b91c2c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-</span> HakimFlow</a><nav class="nav-links">
-        <a href="index.html">Sign Up</a>
-        <a href="patient-dashboard.html">Patient Dashboard</a>
-        <a href="doctors.html">Doctors</a>
-        <a href="booking.html">Book Appointment</a>
-        <a href="my-appointments.html" class="active" aria-current="page">My Appointments</a>
-        <button type="button" class="btn btn-outline btn-sm" data-theme-toggle>Light / Dark</button>
-        </nav></div></header>
-<main class="container">
-<div class="page-head"><div><h1>My appointments</h1><p class="muted">View upcoming and previous visits, reschedule, or cancel.</p></div><a class="btn btn-primary btn-sm" href="doctors.html">+ Book new appointment</a></div><section class="card mb"><h2>Upcoming appointments</h2><div class="table-wrap"><table><thead><tr><th>Doctor</th><th>Specialty</th><th>Date</th><th>Time</th><th>Status</th><th>Actions</th></tr></thead><tbody><tr><td>Dr. Omar El-Masry</td><td>Cardiology</td><td>Nov 28, 2026</td><td>10:30 AM</td><td><span class="badge badge-success">Confirmed</span></td><td><a class="btn btn-outline btn-sm" href="booking.html">Reschedule</a> <a class="btn btn-danger-outline btn-sm" href="my-appointments.html#history">Cancel</a></td></tr><tr><td>Dr. Habiba Tarek</td><td>Dermatology</td><td>Dec 02, 2026</td><td>01:00 PM</td><td><span class="badge badge-success">Confirmed</span></td><td><a class="btn btn-outline btn-sm" href="booking.html">Reschedule</a> <a class="btn btn-danger-outline btn-sm" href="my-appointments.html#history">Cancel</a></td></tr></tbody></table></div></section><div id="history"><section class="card mb"><h2>Previous &amp; cancelled appointments</h2><div class="table-wrap"><table><thead><tr><th>Doctor</th><th>Specialty</th><th>Date</th><th>Time</th><th>Status</th></tr></thead><tbody><tr><td>Dr. Tarek Kamel</td><td>Pediatrics</td><td>Oct 14, 2026</td><td>10:00 AM</td><td><span class="badge badge-role">Completed</span></td></tr><tr><td>Dr. Mona Salem</td><td>Orthopedics</td><td>Sep 20, 2026</td><td>11:30 AM</td><td><span class="badge badge-danger">Cancelled</span></td></tr></tbody></table></div></section></div>
-</main>
-<footer class="footer">HakimFlow · Information Systems Analysis and Design</footer>
-</body>
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   My Appointments - HakimFlow
+  </title>
+  <link href="style.css" rel="stylesheet"/>
+  <script defer="" src="script.js">
+  </script>
+ </head>
+ <body>
+  <header class="navbar">
+   <div class="navbar-inner">
+    <a class="brand" href="index.html">
+     <span aria-label="HakimFlow heartbeat logo" class="brand-logo">
+      <svg aria-hidden="true" role="img" viewbox="0 0 48 48">
+       <path d="M24 42S5 30.5 5 17.5C5 9.8 14.2 5.5 20.2 12L24 16l3.8-4C33.8 5.5 43 9.8 43 17.5 43 30.5 24 42 24 42Z" fill="white">
+       </path>
+       <path d="M8 24h8l4-7 6 15 5-9h9" fill="none" stroke="#b91c2c" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8">
+       </path>
+      </svg>
+     </span>
+     HakimFlow
+    </a>
+    <nav class="nav-links">
+     <a href="index.html">
+      Sign Up
+     </a>
+     <a href="patient-dashboard.html">
+      Patient Dashboard
+     </a>
+     <a href="doctors.html">
+      Doctors
+     </a>
+     <a href="booking.html">
+      Book Appointment
+     </a>
+     <a aria-current="page" class="active" href="my-appointments.html">
+      My Appointments
+     </a>
+     <button class="btn btn-outline btn-sm" data-theme-toggle="" type="button">
+      Light / Dark
+     </button>
+    </nav>
+   </div>
+  </header>
+  <main class="container">
+   <div class="page-head">
+    <div>
+     <h1>
+      My appointments
+     </h1>
+     <p class="muted">
+      View upcoming and previous visits, reschedule, or cancel.
+     </p>
+    </div>
+    <a class="btn btn-primary btn-sm" href="doctors.html">
+     + Book new appointment
+    </a>
+   </div>
+   <section class="card mb">
+    <h2>
+     Upcoming appointments
+    </h2>
+    <div class="table-wrap">
+     <table>
+      <thead>
+       <tr>
+        <th>
+         Doctor
+        </th>
+        <th>
+         Specialty
+        </th>
+        <th>
+         Date
+        </th>
+        <th>
+         Time
+        </th>
+        <th>
+         Status
+        </th>
+        <th>
+         Actions
+        </th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr>
+        <td>
+         Dr. Omar El-Masry
+        </td>
+        <td>
+         Cardiology
+        </td>
+        <td>
+         Nov 28, 2026
+        </td>
+        <td>
+         10:30 AM
+        </td>
+        <td>
+         <span class="badge badge-success">
+          Confirmed
+         </span>
+        </td>
+        <td>
+         <a class="btn btn-outline btn-sm" href="booking.html">
+          Reschedule
+         </a>
+         <a class="btn btn-danger-outline btn-sm" href="my-appointments.html#history">
+          Cancel
+         </a>
+        </td>
+       </tr>
+       <tr>
+        <td>
+         Dr. Habiba Tarek
+        </td>
+        <td>
+         Dermatology
+        </td>
+        <td>
+         Dec 02, 2026
+        </td>
+        <td>
+         01:00 PM
+        </td>
+        <td>
+         <span class="badge badge-success">
+          Confirmed
+         </span>
+        </td>
+        <td>
+         <a class="btn btn-outline btn-sm" href="booking.html">
+          Reschedule
+         </a>
+         <a class="btn btn-danger-outline btn-sm" href="my-appointments.html#history">
+          Cancel
+         </a>
+        </td>
+       </tr>
+      </tbody>
+     </table>
+    </div>
+   </section>
+   <div id="history">
+    <section class="card mb">
+     <h2>
+      Previous &amp; cancelled appointments
+     </h2>
+     <div class="table-wrap">
+      <table>
+       <thead>
+        <tr>
+         <th>
+          Doctor
+         </th>
+         <th>
+          Specialty
+         </th>
+         <th>
+          Date
+         </th>
+         <th>
+          Time
+         </th>
+         <th>
+          Status
+         </th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td>
+          Dr. Tarek Kamel
+         </td>
+         <td>
+          Pediatrics
+         </td>
+         <td>
+          Oct 14, 2026
+         </td>
+         <td>
+          10:00 AM
+         </td>
+         <td>
+          <span class="badge badge-role">
+           Completed
+          </span>
+         </td>
+        </tr>
+        <tr>
+         <td>
+          Dr. Mona Salem
+         </td>
+         <td>
+          Orthopedics
+         </td>
+         <td>
+          Sep 20, 2026
+         </td>
+         <td>
+          11:30 AM
+         </td>
+         <td>
+          <span class="badge badge-danger">
+           Cancelled
+          </span>
+         </td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+    </section>
+   </div>
+  </main>
+  <footer class="footer">
+   HakimFlow · Information Systems Analysis and Design
+  </footer>
+ </body>
 </html>
+

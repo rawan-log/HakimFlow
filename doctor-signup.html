@@ -1,19 +1,81 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Doctor account details - HakimFlow</title><link rel="stylesheet" href="style.css"><script src="script.js" defer></script></head>
-<body>
-<header class="navbar"><div class="navbar-inner"><a class="brand" href="index.html"><span class="brand-logo" aria-label="HakimFlow heartbeat logo">
-    <svg viewBox="0 0 48 48" role="img" aria-hidden="true">
-        <path d="M24 42S5 30.5 5 17.5C5 9.8 14.2 5.5 20.2 12L24 16l3.8-4C33.8 5.5 43 9.8 43 17.5 43 30.5 24 42 24 42Z" fill="white"/>
-        <path d="M8 24h8l4-7 6 15 5-9h9" fill="none" stroke="#b91c2c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-</span> HakimFlow</a><nav class="nav-links">
-        <a href="index.html">Sign Up</a>
-        <button type="button" class="btn btn-outline btn-sm" data-theme-toggle>Light / Dark</button>
-        </nav></div></header>
-<main class="container">
-<div class="page-head"><div><h1>Create doctor account</h1><p class="muted">Complete your additional account details.</p></div></div><section class="card auth-card"><form id="detailsForm" data-role="Doctor"><div id="authMsg" class="alert hidden"></div><div class="form-group"><label for="specialty">Specialty</label><input id="specialty" type="text" placeholder=""></div><div class="form-group"><label for="license">Professional license number</label><input id="license" type="text" placeholder=""></div><div class="form-group"><label for="fee">Consultation fee (EGP)</label><input id="fee" type="number" placeholder=""></div><button class="btn btn-primary btn-block">Create account</button></form></section>
-</main>
-<footer class="footer">HakimFlow · Information Systems Analysis and Design</footer>
-</body>
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Doctor account details - HakimFlow
+  </title>
+  <link href="style.css" rel="stylesheet"/>
+  <script defer="" src="script.js">
+  </script>
+ </head>
+ <body>
+  <header class="navbar">
+   <div class="navbar-inner">
+    <a class="brand" href="index.html">
+     <span aria-label="HakimFlow heartbeat logo" class="brand-logo">
+      <svg aria-hidden="true" role="img" viewbox="0 0 48 48">
+       <path d="M24 42S5 30.5 5 17.5C5 9.8 14.2 5.5 20.2 12L24 16l3.8-4C33.8 5.5 43 9.8 43 17.5 43 30.5 24 42 24 42Z" fill="white">
+       </path>
+       <path d="M8 24h8l4-7 6 15 5-9h9" fill="none" stroke="#b91c2c" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8">
+       </path>
+      </svg>
+     </span>
+     HakimFlow
+    </a>
+    <nav class="nav-links">
+     <a href="index.html">
+      Sign Up
+     </a>
+     <button class="btn btn-outline btn-sm" data-theme-toggle="" type="button">
+      Light / Dark
+     </button>
+    </nav>
+   </div>
+  </header>
+  <main class="container">
+   <div class="page-head">
+    <div>
+     <h1>
+      Create doctor account
+     </h1>
+     <p class="muted">
+      Complete your additional account details.
+     </p>
+    </div>
+   </div>
+   <section class="card auth-card">
+    <form data-role="Doctor" id="detailsForm">
+     <div class="alert hidden" id="authMsg">
+     </div>
+     <div class="form-group">
+      <label for="specialty">
+       Specialty
+      </label>
+      <input id="specialty" placeholder="" type="text"/>
+     </div>
+     <div class="form-group">
+      <label for="license">
+       Professional license number
+      </label>
+      <input id="license" placeholder="" type="text"/>
+     </div>
+     <div class="form-group">
+      <label for="fee">
+       Consultation fee (EGP)
+      </label>
+      <input id="fee" placeholder="" type="number"/>
+     </div>
+     <button class="btn btn-primary btn-block">
+      Create account
+     </button>
+    </form>
+   </section>
+  </main>
+  <footer class="footer">
+   HakimFlow · Information Systems Analysis and Design
+  </footer>
+ </body>
 </html>
+

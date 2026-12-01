@@ -1,23 +1,201 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Doctor Profile - HakimFlow</title><link rel="stylesheet" href="style.css"><script src="script.js" defer></script></head>
-<body>
-<header class="navbar"><div class="navbar-inner"><a class="brand" href="index.html"><span class="brand-logo" aria-label="HakimFlow heartbeat logo">
-    <svg viewBox="0 0 48 48" role="img" aria-hidden="true">
-        <path d="M24 42S5 30.5 5 17.5C5 9.8 14.2 5.5 20.2 12L24 16l3.8-4C33.8 5.5 43 9.8 43 17.5 43 30.5 24 42 24 42Z" fill="white"/>
-        <path d="M8 24h8l4-7 6 15 5-9h9" fill="none" stroke="#b91c2c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-</span> HakimFlow</a><nav class="nav-links">
-        <a href="index.html">Sign Up</a>
-        <a href="patient-dashboard.html">Patient Dashboard</a>
-        <a href="doctors.html" class="active">Doctors</a>
-        <a href="booking.html">Book Appointment</a>
-        <a href="my-appointments.html">My Appointments</a>
-        <button type="button" class="btn btn-outline btn-sm" data-theme-toggle>Light / Dark</button>
-        </nav></div></header>
-<main class="container">
-<p><a class="btn btn-outline btn-sm" href="orthopedics.html">← Back to Orthopedics</a></p><div class="two-col"><section class="card"><div class="row mb"><div class="avatar">MS</div><div><h1>Dr. Mona Salem</h1><span class="badge badge-role">Orthopedics</span><p class="muted small">11 years of experience</p></div></div><p class="muted">Orthopedics · 11 years of experience.</p><div class="grid grid-3 mt mb"><div class="stat"><span class="label">Fee</span><strong>400 EGP</strong></div><div class="stat"><span class="label">Working Days</span><strong>Mon – Thu</strong></div><div class="stat"><span class="label">Hours</span><strong>Not specified</strong></div></div><h3>Sample appointment slots (Nov 28, 2026)</h3><div class="table-wrap"><table><thead><tr><th>Time Slot</th><th>Status</th><th>Action</th></tr></thead><tbody><tr><td>10:00 AM</td><td><span class="badge badge-danger">Booked</span></td><td>Unavailable</td></tr><tr><td>10:30 AM</td><td><span class="badge badge-success">Available</span></td><td><a class="btn btn-primary btn-sm" href="booking.html?doctor=mona">Book slot</a></td></tr><tr><td>11:00 AM</td><td><span class="badge badge-success">Available</span></td><td><a class="btn btn-primary btn-sm" href="booking.html?doctor=mona">Book slot</a></td></tr><tr><td>11:30 AM</td><td><span class="badge badge-success">Available</span></td><td><a class="btn btn-primary btn-sm" href="booking.html?doctor=mona">Book slot</a></td></tr></tbody></table></div></section><aside class="card"><h3>Book with Dr. Mona</h3><p class="muted small">Choose a date and free time slot on the booking page.</p><a class="btn btn-primary btn-sm" href="booking.html?doctor=mona">Book now</a></aside></div>
-</main>
-<footer class="footer">HakimFlow · Information Systems Analysis and Design</footer>
-</body>
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Doctor Profile - HakimFlow
+  </title>
+  <link href="style.css" rel="stylesheet"/>
+  <script defer="" src="script.js">
+  </script>
+ </head>
+ <body>
+  <header class="navbar">
+   <div class="navbar-inner">
+    <a class="brand" href="index.html">
+     <span aria-label="HakimFlow heartbeat logo" class="brand-logo">
+      <svg aria-hidden="true" role="img" viewbox="0 0 48 48">
+       <path d="M24 42S5 30.5 5 17.5C5 9.8 14.2 5.5 20.2 12L24 16l3.8-4C33.8 5.5 43 9.8 43 17.5 43 30.5 24 42 24 42Z" fill="white">
+       </path>
+       <path d="M8 24h8l4-7 6 15 5-9h9" fill="none" stroke="#b91c2c" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8">
+       </path>
+      </svg>
+     </span>
+     HakimFlow
+    </a>
+    <nav class="nav-links">
+     <a href="index.html">
+      Sign Up
+     </a>
+     <a href="patient-dashboard.html">
+      Patient Dashboard
+     </a>
+     <a class="active" href="doctors.html">
+      Doctors
+     </a>
+     <a href="booking.html">
+      Book Appointment
+     </a>
+     <a href="my-appointments.html">
+      My Appointments
+     </a>
+     <button class="btn btn-outline btn-sm" data-theme-toggle="" type="button">
+      Light / Dark
+     </button>
+    </nav>
+   </div>
+  </header>
+  <main class="container">
+   <p>
+    <a class="btn btn-outline btn-sm" href="orthopedics.html">
+     ← Back to Orthopedics
+    </a>
+   </p>
+   <div class="two-col">
+    <section class="card">
+     <div class="row mb">
+      <div class="avatar">
+       MS
+      </div>
+      <div>
+       <h1>
+        Dr. Mona Salem
+       </h1>
+       <span class="badge badge-role">
+        Orthopedics
+       </span>
+       <p class="muted small">
+        11 years of experience
+       </p>
+      </div>
+     </div>
+     <p class="muted">
+      Orthopedics · 11 years of experience.
+     </p>
+     <div class="grid grid-3 mt mb">
+      <div class="stat">
+       <span class="label">
+        Fee
+       </span>
+       <strong>
+        400 EGP
+       </strong>
+      </div>
+      <div class="stat">
+       <span class="label">
+        Working Days
+       </span>
+       <strong>
+        Mon – Thu
+       </strong>
+      </div>
+      <div class="stat">
+       <span class="label">
+        Hours
+       </span>
+       <strong>
+        Not specified
+       </strong>
+      </div>
+     </div>
+     <h3>
+      Sample appointment slots (Nov 28, 2026)
+     </h3>
+     <div class="table-wrap">
+      <table>
+       <thead>
+        <tr>
+         <th>
+          Time Slot
+         </th>
+         <th>
+          Status
+         </th>
+         <th>
+          Action
+         </th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td>
+          10:00 AM
+         </td>
+         <td>
+          <span class="badge badge-danger">
+           Booked
+          </span>
+         </td>
+         <td>
+          Unavailable
+         </td>
+        </tr>
+        <tr>
+         <td>
+          10:30 AM
+         </td>
+         <td>
+          <span class="badge badge-success">
+           Available
+          </span>
+         </td>
+         <td>
+          <a class="btn btn-primary btn-sm" href="booking.html?doctor=mona">
+           Book slot
+          </a>
+         </td>
+        </tr>
+        <tr>
+         <td>
+          11:00 AM
+         </td>
+         <td>
+          <span class="badge badge-success">
+           Available
+          </span>
+         </td>
+         <td>
+          <a class="btn btn-primary btn-sm" href="booking.html?doctor=mona">
+           Book slot
+          </a>
+         </td>
+        </tr>
+        <tr>
+         <td>
+          11:30 AM
+         </td>
+         <td>
+          <span class="badge badge-success">
+           Available
+          </span>
+         </td>
+         <td>
+          <a class="btn btn-primary btn-sm" href="booking.html?doctor=mona">
+           Book slot
+          </a>
+         </td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+    </section>
+    <aside class="card">
+     <h3>
+      Book with Dr. Mona
+     </h3>
+     <p class="muted small">
+      Choose a date and free time slot on the booking page.
+     </p>
+     <a class="btn btn-primary btn-sm" href="booking.html?doctor=mona">
+      Book now
+     </a>
+    </aside>
+   </div>
+  </main>
+  <footer class="footer">
+   HakimFlow · Information Systems Analysis and Design
+  </footer>
+ </body>
 </html>
+

@@ -1,20 +1,281 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Admin Dashboard - HakimFlow</title><link rel="stylesheet" href="style.css"><script src="script.js" defer></script></head>
-<body>
-<header class="navbar"><div class="navbar-inner"><a class="brand" href="index.html"><span class="brand-logo" aria-label="HakimFlow heartbeat logo">
-    <svg viewBox="0 0 48 48" role="img" aria-hidden="true">
-        <path d="M24 42S5 30.5 5 17.5C5 9.8 14.2 5.5 20.2 12L24 16l3.8-4C33.8 5.5 43 9.8 43 17.5 43 30.5 24 42 24 42Z" fill="white"/>
-        <path d="M8 24h8l4-7 6 15 5-9h9" fill="none" stroke="#b91c2c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-</span> HakimFlow</a><nav class="nav-links">
-        <a href="index.html">Sign Up</a>
-        <a href="admin-dashboard.html" class="active" aria-current="page">Admin Dashboard</a>
-        <button type="button" class="btn btn-outline btn-sm" data-theme-toggle>Light / Dark</button>
-        </nav></div></header>
-<main class="container">
-<div class="page-head"><div><h1>Admin dashboard</h1><p class="muted">Manage doctors, patient records, and all appointments.</p></div></div><section class="card mb"><h2>Add / Update doctor</h2><form action="#doctors-list" class="form-row"><div class="form-group"><label for="dName">Doctor name</label><input id="dName" type="text" placeholder="Dr. Youssef Adel"></div><div><label for="dSpec">Specialty</label><select id="dSpec"><option>Cardiology</option><option>Dermatology</option><option>Pediatrics</option><option>Orthopedics</option></select></div><div class="form-group"><label for="dFee">Consultation fee (EGP)</label><input id="dFee" type="number" placeholder="400"></div><div><label>Action</label><button class="btn btn-primary btn-block">Save doctor</button></div></form></section><div id="doctors-list"><section class="card mb"><h2>Doctors</h2><div class="table-wrap"><table><thead><tr><th>Name</th><th>Specialty</th><th>Fee</th><th>Actions</th></tr></thead><tbody><tr><td>Dr. Omar El-Masry</td><td>Cardiology</td><td>450 EGP</td><td><a class="btn btn-outline btn-sm" href="#dName">Edit</a> <a class="btn btn-danger-outline btn-sm" href="#doctors-list">Delete</a></td></tr><tr><td>Dr. Habiba Tarek</td><td>Dermatology</td><td>350 EGP</td><td><a class="btn btn-outline btn-sm" href="#dName">Edit</a> <a class="btn btn-danger-outline btn-sm" href="#doctors-list">Delete</a></td></tr></tbody></table></div></section></div><div class="grid grid-2"><section class="card mb"><h2>Patient records</h2><div class="table-wrap"><table><thead><tr><th>Name</th><th>Phone</th><th>Action</th></tr></thead><tbody><tr><td>Sara Ahmed</td><td>0100-555-0192</td><td><a class="btn btn-danger-outline btn-sm" href="#doctors-list">Delete</a></td></tr><tr><td>Heba Youssef</td><td>0111-444-5566</td><td><a class="btn btn-danger-outline btn-sm" href="#doctors-list">Delete</a></td></tr></tbody></table></div></section><section class="card mb"><h2>All appointments</h2><div class="table-wrap"><table><thead><tr><th>Patient</th><th>Doctor</th><th>Status</th><th>Action</th></tr></thead><tbody><tr><td>Sara Ahmed</td><td>Dr. Omar El-Masry</td><td>Confirmed</td><td><a class="btn btn-danger-outline btn-sm" href="#doctors-list">Delete</a></td></tr><tr><td>Heba Youssef</td><td>Dr. Habiba Tarek</td><td>Confirmed</td><td><a class="btn btn-danger-outline btn-sm" href="#doctors-list">Delete</a></td></tr></tbody></table></div></section></div>
-</main>
-<footer class="footer">HakimFlow · Information Systems Analysis and Design</footer>
-</body>
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Admin Dashboard - HakimFlow
+  </title>
+  <link href="style.css" rel="stylesheet"/>
+  <script defer="" src="script.js">
+  </script>
+ </head>
+ <body>
+  <header class="navbar">
+   <div class="navbar-inner">
+    <a class="brand" href="index.html">
+     <span aria-label="HakimFlow heartbeat logo" class="brand-logo">
+      <svg aria-hidden="true" role="img" viewbox="0 0 48 48">
+       <path d="M24 42S5 30.5 5 17.5C5 9.8 14.2 5.5 20.2 12L24 16l3.8-4C33.8 5.5 43 9.8 43 17.5 43 30.5 24 42 24 42Z" fill="white">
+       </path>
+       <path d="M8 24h8l4-7 6 15 5-9h9" fill="none" stroke="#b91c2c" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8">
+       </path>
+      </svg>
+     </span>
+     HakimFlow
+    </a>
+    <nav class="nav-links">
+     <a href="index.html">
+      Sign Up
+     </a>
+     <a aria-current="page" class="active" href="admin-dashboard.html">
+      Admin Dashboard
+     </a>
+     <button class="btn btn-outline btn-sm" data-theme-toggle="" type="button">
+      Light / Dark
+     </button>
+    </nav>
+   </div>
+  </header>
+  <main class="container">
+   <div class="page-head">
+    <div>
+     <h1>
+      Admin dashboard
+     </h1>
+     <p class="muted">
+      Manage doctors, patient records, and all appointments.
+     </p>
+    </div>
+   </div>
+   <section class="card mb">
+    <h2>
+     Add / Update doctor
+    </h2>
+    <form action="#doctors-list" class="form-row">
+     <div class="form-group">
+      <label for="dName">
+       Doctor name
+      </label>
+      <input id="dName" placeholder="Dr. Youssef Adel" type="text"/>
+     </div>
+     <div>
+      <label for="dSpec">
+       Specialty
+      </label>
+      <select id="dSpec">
+       <option>
+        Cardiology
+       </option>
+       <option>
+        Dermatology
+       </option>
+       <option>
+        Pediatrics
+       </option>
+       <option>
+        Orthopedics
+       </option>
+      </select>
+     </div>
+     <div class="form-group">
+      <label for="dFee">
+       Consultation fee (EGP)
+      </label>
+      <input id="dFee" placeholder="400" type="number"/>
+     </div>
+     <div>
+      <label>
+       Action
+      </label>
+      <button class="btn btn-primary btn-block">
+       Save doctor
+      </button>
+     </div>
+    </form>
+   </section>
+   <div id="doctors-list">
+    <section class="card mb">
+     <h2>
+      Doctors
+     </h2>
+     <div class="table-wrap">
+      <table>
+       <thead>
+        <tr>
+         <th>
+          Name
+         </th>
+         <th>
+          Specialty
+         </th>
+         <th>
+          Fee
+         </th>
+         <th>
+          Actions
+         </th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td>
+          Dr. Omar El-Masry
+         </td>
+         <td>
+          Cardiology
+         </td>
+         <td>
+          450 EGP
+         </td>
+         <td>
+          <a class="btn btn-outline btn-sm" href="#dName">
+           Edit
+          </a>
+          <a class="btn btn-danger-outline btn-sm" href="#doctors-list">
+           Delete
+          </a>
+         </td>
+        </tr>
+        <tr>
+         <td>
+          Dr. Habiba Tarek
+         </td>
+         <td>
+          Dermatology
+         </td>
+         <td>
+          350 EGP
+         </td>
+         <td>
+          <a class="btn btn-outline btn-sm" href="#dName">
+           Edit
+          </a>
+          <a class="btn btn-danger-outline btn-sm" href="#doctors-list">
+           Delete
+          </a>
+         </td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+    </section>
+   </div>
+   <div class="grid grid-2">
+    <section class="card mb">
+     <h2>
+      Patient records
+     </h2>
+     <div class="table-wrap">
+      <table>
+       <thead>
+        <tr>
+         <th>
+          Name
+         </th>
+         <th>
+          Phone
+         </th>
+         <th>
+          Action
+         </th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td>
+          Sara Ahmed
+         </td>
+         <td>
+          0100-555-0192
+         </td>
+         <td>
+          <a class="btn btn-danger-outline btn-sm" href="#doctors-list">
+           Delete
+          </a>
+         </td>
+        </tr>
+        <tr>
+         <td>
+          Heba Youssef
+         </td>
+         <td>
+          0111-444-5566
+         </td>
+         <td>
+          <a class="btn btn-danger-outline btn-sm" href="#doctors-list">
+           Delete
+          </a>
+         </td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+    </section>
+    <section class="card mb">
+     <h2>
+      All appointments
+     </h2>
+     <div class="table-wrap">
+      <table>
+       <thead>
+        <tr>
+         <th>
+          Patient
+         </th>
+         <th>
+          Doctor
+         </th>
+         <th>
+          Status
+         </th>
+         <th>
+          Action
+         </th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td>
+          Sara Ahmed
+         </td>
+         <td>
+          Dr. Omar El-Masry
+         </td>
+         <td>
+          Confirmed
+         </td>
+         <td>
+          <a class="btn btn-danger-outline btn-sm" href="#doctors-list">
+           Delete
+          </a>
+         </td>
+        </tr>
+        <tr>
+         <td>
+          Heba Youssef
+         </td>
+         <td>
+          Dr. Habiba Tarek
+         </td>
+         <td>
+          Confirmed
+         </td>
+         <td>
+          <a class="btn btn-danger-outline btn-sm" href="#doctors-list">
+           Delete
+          </a>
+         </td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+    </section>
+   </div>
+  </main>
+  <footer class="footer">
+   HakimFlow · Information Systems Analysis and Design
+  </footer>
+ </body>
 </html>
+
