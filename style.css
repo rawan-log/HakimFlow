@@ -463,6 +463,23 @@ td {
   color: var(--primary-dark);
 }
 
+/* Sign-up form rolls up from the bottom when it opens */
+#signupBox[open] > form {
+  animation: roll-up .5s ease-out;
+}
+
+@keyframes roll-up {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .storage-note {
   margin-top: .8rem;
   padding: .6rem .75rem;
@@ -576,4 +593,22 @@ body.dark-mode .btn-primary:hover {
     object-fit: contain;
     display: block;
     flex-shrink: 0;
+}
+
+
+/* Sign up form slides up from the bottom when opened */
+#signupBox[open] #signupForm {
+    animation: roll-up 0.5s ease;
+}
+
+@keyframes roll-up {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }

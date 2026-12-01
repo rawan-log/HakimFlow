@@ -55,6 +55,14 @@ if (byId('loginForm')) {
     localStorage.setItem('hf_session', acc.email + ' (' + acc.role + ')');
     location.href = dashboard(acc.role);
   };
+  const openSignup = () => {
+    byId('signupBox').open = true;
+    byId('signupBox').scrollIntoView({behavior: 'smooth', block: 'center'});
+  };
+  if (location.hash === '#signup') openSignup();
+  document.querySelectorAll('a[href$="#signup"]').forEach(link => {
+    link.onclick = e => { e.preventDefault(); openSignup(); };
+  });
   byId('signupForm').onsubmit = e => e.preventDefault();
   document.querySelectorAll('#signupForm [data-role]').forEach(btn => {
     btn.onclick = async () => {
