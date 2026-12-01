@@ -40,7 +40,10 @@ if (byId('loginForm')) {
     byId('authMsg').className = 'alert alert-success';
     byId('authMsg').textContent = 'Account created successfully. Please log in.';
   }
-  byId('storageStatus').textContent = 'Create an account before logging in.';
+  if (!accounts().length) {
+    byId('storageStatus').textContent = 'Create an account before logging in.';
+    byId('storageStatus').classList.remove('hidden');
+  }
   byId('loginForm').onsubmit = async e => {
     e.preventDefault();
     const email = normalize(byId('loginEmail').value);
