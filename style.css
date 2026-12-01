@@ -577,3 +577,20 @@ body.dark-mode .navbar [data-theme-toggle]:hover {
 body.dark-mode .btn-primary:hover {
   color: #fff;
 }
+
+
+/* Heartbeat logo */
+.brand-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.brand-logo svg {
+    width: 29px;
+    height: 29px;
+    display: block;
+}
