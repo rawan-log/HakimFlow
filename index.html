@@ -56,9 +56,59 @@
                     >
                     </div>
 
-                    <details id="signupBox" open>
+                    <form id="loginForm" novalidate>
+                        <h2>
+                            Login
+                        </h2>
+
+                        <div class="form-group">
+                            <label for="loginEmail">
+                                Email
+                            </label>
+                            <input
+                                id="loginEmail"
+                                placeholder=""
+                                type="email"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="loginPass">
+                                Password
+                            </label>
+                            <input
+                                id="loginPass"
+                                placeholder=""
+                                type="password"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="loginRole">
+                                Login as
+                            </label>
+                            <select id="loginRole">
+                                <option selected value="Patient">
+                                    Patient
+                                </option>
+                                <option value="Doctor">
+                                    Doctor
+                                </option>
+                                <option value="Admin">
+                                    Admin
+                                </option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary btn-block">
+                            Login
+                        </button>
+                    </form>
+
+                    <hr class="auth-divider">
+
+                    <details id="signupBox">
                         <summary class="auth-summary">
-                            Sign up
+                            Don't have an account? Sign up
                         </summary>
 
                         <form
@@ -135,55 +185,6 @@
                             </div>
                         </form>
                     </details>
-                    <hr class="auth-divider">
-
-                    <form id="loginForm" novalidate>
-                        <h2>
-                            Login
-                        </h2>
-
-                        <div class="form-group">
-                            <label for="loginEmail">
-                                Email
-                            </label>
-                            <input
-                                id="loginEmail"
-                                placeholder=""
-                                type="email"
-                            >
-                        </div>
-
-                        <div class="form-group">
-                            <label for="loginPass">
-                                Password
-                            </label>
-                            <input
-                                id="loginPass"
-                                placeholder=""
-                                type="password"
-                            >
-                        </div>
-
-                        <div class="form-group">
-                            <label for="loginRole">
-                                Login as
-                            </label>
-                            <select id="loginRole">
-                                <option selected value="Patient">
-                                    Patient
-                                </option>
-                                <option value="Doctor">
-                                    Doctor
-                                </option>
-                                <option value="Admin">
-                                    Admin
-                                </option>
-                            </select>
-                        </div>
-                        <button class="btn btn-primary btn-block">
-                            Login
-                        </button>
-                    </form>
 
                     <p class="storage-note" id="storageStatus">
                         No saved user or session yet.

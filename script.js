@@ -19,20 +19,20 @@ const finishRegistration = acc => {
   if (list.some(a => a.email === acc.email)) return showErr('This email is already registered. Please log in.');
   list.push(acc);
   localStorage.setItem('hf_accounts', JSON.stringify(list));
-  sessionStorage.removeItem('hf_session');
-  sessionStorage.removeItem('hf_pending');
-  sessionStorage.setItem('hf_registered', JSON.stringify({email: acc.email, role: acc.role}));
+  localStorage.removeItem('hf_session');
+  localStorage.removeItem('hf_pending');
+  localStorage.setItem('hf_registered', JSON.stringify({email: acc.email, role: acc.role}));
   location.href = 'index.html';
 };
 const page = location.pathname.split('/').pop();
 const requiredRole = {'patient-dashboard.html':'Patient','doctor-dashboard.html':'Doctor','admin-dashboard.html':'Admin','booking.html':'Patient','my-appointments.html':'Patient'}[page];
 if (requiredRole) {
-  const session = sessionStorage.getItem('hf_session');
+  const session = localStorage.getItem('hf_session');
   if (!accounts().some(a => a.role === requiredRole && session === a.email + ' (' + a.role + ')')) location.replace('index.html');
 }
 if (byId('loginForm')) {
-  const registered = JSON.parse(sessionStorage.getItem('hf_registered') || 'null');
-  sessionStorage.removeItem('hf_registered');
+  const registered = JSON.parse(localStorage.getItem('hf_registered') || 'null');
+  localStorage.removeItem('hf_registered');
   if (registered) {
     byId('loginEmail').value = registered.email;
     byId('loginRole').value = registered.role;
@@ -49,7 +49,7 @@ if (byId('loginForm')) {
     if (!acc) return showErr('No account found. Please sign up first.');
     if (acc.role !== byId('loginRole').value) return showErr('Select your registered account role.');
     if (acc.passwordHash !== await passwordHash(byId('loginPass').value)) return showErr('Incorrect password.');
-    sessionStorage.setItem('hf_session', acc.email + ' (' + acc.role + ')');
+    localStorage.setItem('hf_session', acc.email + ' (' + acc.role + ')');
     location.href = dashboard(acc.role);
   };
   byId('signupForm').onsubmit = e => e.preventDefault();
@@ -63,7 +63,7 @@ if (byId('loginForm')) {
       if (byId('regPass').value.length < 6) return showErr('Password must be at least 6 characters.');
       const acc = {name: byId('regName').value.trim(), email, role: btn.dataset.role, passwordHash: await passwordHash(byId('regPass').value)};
       if (acc.role !== 'Patient') {
-        sessionStorage.setItem('hf_pending', JSON.stringify(acc));
+        localStorage.setItem('hf_pending', JSON.stringify(acc));
         location.href = acc.role.toLowerCase() + '-signup.html';
       } else finishRegistration(acc);
     };
@@ -71,7 +71,7 @@ if (byId('loginForm')) {
 }
 if (byId('detailsForm')) {
   const form = byId('detailsForm');
-  const acc = JSON.parse(sessionStorage.getItem('hf_pending') || 'null');
+  const acc = JSON.parse(localStorage.getItem('hf_pending') || 'null');
   if (!acc || acc.role !== form.dataset.role || !acc.passwordHash) location.replace('index.html');
   else form.onsubmit = e => {
     e.preventDefault();
@@ -86,7 +86,7 @@ if (byId('bookForm')) {
   const doc = byId('doc'), date = byId('date'), msgBox = byId('msgBox'), lastBookingInfo = byId('lastBookingInfo');
   const selectedDoctor = new URLSearchParams(location.search).get('doctor');
   if ([...doc.options].some(o => o.value === selectedDoctor)) doc.value = selectedDoctor;
-  const last = sessionStorage.getItem('hakimflow_last_booking') || localStorage.getItem('hakimflow_last_booking');
+  const last = localStorage.getItem('hakimflow_last_booking');
   if (last) lastBookingInfo.textContent = 'Last booking: ' + last;
   let slot = '';
   document.querySelectorAll('.slot').forEach(b => b.onclick = () => {
@@ -103,7 +103,6 @@ if (byId('bookForm')) {
     if (!slot) return error('Please choose an available time slot.');
     const summary = doc.selectedOptions[0].textContent.split('—')[0].trim() + ' on ' + date.value + ' at ' + slot;
     localStorage.setItem('hakimflow_last_booking', summary);
-    sessionStorage.setItem('hakimflow_last_booking', summary);
     lastBookingInfo.textContent = 'Last booking: ' + summary;
     msgBox.className = 'alert alert-success'; msgBox.textContent = '✓ Booked: ' + summary;
   };
