@@ -52,121 +52,17 @@
         <main class="container">
             <div class="page-head">
                 <div>
-                    <h1>
-                        Daily appointment schedule
-                    </h1>
-
-                    <p class="muted">
-                        Dr. Omar El-Masry · Cardiology · Nov 28, 2026
-                    </p>
+                    <h1>Daily appointment schedule</h1>
+                    <p class="muted" id="docInfo"></p>
                 </div>
-                <input type="date" value="2026-11-28">
+                <input type="date" id="schedDate" aria-label="Choose a date">
             </div>
-
             <section class="card mb">
-                <h2>
-                    Schedule
-                </h2>
-
+                <h2>Schedule</h2>
                 <div class="table-wrap">
                     <table>
-                        <thead>
-                            <tr>
-                                <th>
-                                    Time
-                                </th>
-                                <th>
-                                    Patient
-                                </th>
-                                <th>
-                                    Phone
-                                </th>
-                                <th>
-                                    Reason
-                                </th>
-                                <th>
-                                    Status
-                                </th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>
-                                    09:30 AM
-                                </td>
-                                <td>
-                                    Mahmoud Nabil
-                                </td>
-                                <td>
-                                    0100-111-2233
-                                </td>
-                                <td>
-                                    Routine ECG check
-                                </td>
-                                <td>
-                                    <span class="badge badge-role">
-                                        Completed
-                                    </span>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    10:00 AM
-                                </td>
-                                <td>
-                                    Heba Youssef
-                                </td>
-                                <td>
-                                    0111-444-5566
-                                </td>
-                                <td>
-                                    Post-procedure follow-up
-                                </td>
-                                <td>
-                                    <span class="badge badge-success">
-                                        Confirmed
-                                    </span>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    10:30 AM
-                                </td>
-                                <td>
-                                    Sara Ahmed
-                                </td>
-                                <td>
-                                    0100-555-0192
-                                </td>
-                                <td>
-                                    Chest palpitations
-                                </td>
-                                <td>
-                                    <span class="badge badge-success">
-                                        Confirmed
-                                    </span>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    11:00 AM
-                                </td>
-                                <td>
-                                    —
-                                </td>
-                                <td>
-                                    —
-                                </td>
-                                <td>
-                                    Open time slot
-                                </td>
-                                <td>
-                                    <span class="badge badge-warn">
-                                        Available
-                                    </span>
-                                </td>
-                            </tr>
-                        </tbody>
+                        <thead><tr><th>Time</th><th>Patient</th><th>Phone</th><th>Reason</th><th>Status</th></tr></thead>
+                        <tbody id="scheduleBody"></tbody>
                     </table>
                 </div>
             </section>

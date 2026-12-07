@@ -61,114 +61,35 @@
         <main class="container">
             <div class="page-head">
                 <div>
-                    <h1>
-                        Book an appointment
-                    </h1>
-
-                    <p class="muted">
-                        Select a doctor, date, and open time slot.
-                    </p>
+                    <h1 id="pageTitle">Book an appointment</h1>
+                    <p class="muted" id="pageSub">Select a doctor, date, and open time slot.</p>
                 </div>
             </div>
-
-            <div class="alert hidden" id="msgBox">
-            </div>
-
-            <form
-                class="two-col"
-                id="bookForm"
-                novalidate
-            >
+            <div class="alert hidden" id="msgBox" role="alert"></div>
+            <form class="two-col" id="bookForm" novalidate>
                 <section class="card">
                     <div class="form-group">
-                        <label for="doc">
-                            1. Doctor
-                        </label>
-                        <select id="doc">
-                            <option value="">
-                                Select a doctor
-                            </option>
-                            <option value="omar">
-                                Dr. Omar El-Masry — Cardiology (450 EGP)
-                            </option>
-                            <option value="habiba">
-                                Dr. Habiba Tarek — Dermatology (350 EGP)
-                            </option>
-                            <option value="tarek">
-                                Dr. Tarek Kamel — Pediatrics (300 EGP)
-                            </option>
-                            <option value="mona">
-                                Dr. Mona Salem — Orthopedics (400 EGP)
-                            </option>
-                        </select>
+                        <label for="doc">1. Doctor</label>
+                        <select id="doc"></select>
                     </div>
-
                     <div class="form-group">
-                        <label for="date">
-                            2. Date
-                        </label>
-                        <input
-                            id="date"
-                            placeholder=""
-                            type="date"
-                        >
+                        <label for="date">2. Date</label>
+                        <input id="date" type="date">
                     </div>
-
                     <div class="form-group">
-                        <label>
-                            3. Time slot
-                            <span class="muted small">
-                                (10:00 AM is booked)
-                            </span>
-                        </label>
-
-                        <div class="slots">
-                            <button
-                                class="slot booked"
-                                data-booked="1"
-                                type="button"
-                            >
-                                10:00 AM
-                            </button>
-                            <button class="slot" type="button">
-                                10:30 AM
-                            </button>
-                            <button class="slot" type="button">
-                                11:00 AM
-                            </button>
-                            <button class="slot" type="button">
-                                11:30 AM
-                            </button>
-                        </div>
+                        <label>3. Time slot <span class="muted small">(crossed-out slots are booked)</span></label>
+                        <div id="slotBox"></div>
                     </div>
-
                     <div class="form-group">
-                        <label for="reason">
-                            4. Reason for visit
-                        </label>
-                        <textarea
-                            id="reason"
-                            placeholder="Briefly describe your visit reason"
-                            rows="2"
-                        >
-                        </textarea>
+                        <label for="reason">4. Reason for visit</label>
+                        <textarea id="reason" placeholder="Briefly describe your visit reason" rows="2"></textarea>
                     </div>
                 </section>
-
                 <aside class="card">
-                    <h3>
-                        Confirm booking
-                    </h3>
-
-                    <p class="storage-note" id="lastBookingInfo">
-                        No saved booking yet.
-                    </p>
-                    <button class="btn btn-primary btn-block mt">
-                        Confirm appointment
-                    </button>
-                    <a class="btn btn-outline btn-sm" href="my-appointments.html">
-                        My appointments
-                    </a>
+                    <h3>Confirm booking</h3>
+                    <p class="storage-note" id="lastBookingInfo">No saved booking yet.</p>
+                    <button class="btn btn-primary btn-block mt" id="confirmBtn">Confirm appointment</button>
+                    <a class="btn btn-outline btn-sm" href="my-appointments.html">My appointments</a>
                 </aside>
             </form>
         </main>

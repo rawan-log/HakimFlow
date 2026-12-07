@@ -55,159 +55,41 @@
         </header>
 
         <main class="container">
-            <p>
-                <a class="btn btn-outline btn-sm" href="cardiology.html">
-                    ← Back to Cardiology
-                </a>
-            </p>
-
+            <div id="profileBox">
+            <p><a class="btn btn-outline btn-sm" id="backLink" href="doctors.html">← Back to doctors</a></p>
             <div class="two-col">
                 <section class="card">
                     <div class="row mb">
-                        <div class="avatar">
-                            OM
-                        </div>
-
+                        <div class="avatar" id="pAvatar"></div>
                         <div>
-                            <h1>
-                                Dr. Omar El-Masry
-                            </h1>
-                            <span class="badge badge-role">
-                                Cardiology
-                            </span>
-
-                            <p class="muted small">
-                                14 years of experience
-                            </p>
+                            <h1 id="pName"></h1>
+                            <span class="badge badge-role" id="pSpec"></span>
+                            <p class="muted small" id="pExp"></p>
                         </div>
                     </div>
-
-                    <p class="muted">
-                        Senior Consultant Cardiologist with 14 years of experience in preventive cardiology and echocardiography.
-                    </p>
-
+                    <p class="muted" id="pBio"></p>
                     <div class="grid grid-3 mt mb">
-                        <div class="stat">
-                            <span class="label">
-                                Fee
-                            </span>
-                            <strong>
-                                450 EGP
-                            </strong>
-                        </div>
-
-                        <div class="stat">
-                            <span class="label">
-                                Working Days
-                            </span>
-                            <strong>
-                                Sat – Thu
-                            </strong>
-                        </div>
-
-                        <div class="stat">
-                            <span class="label">
-                                Hours
-                            </span>
-                            <strong>
-                                09:00 AM – 03:00 PM
-                            </strong>
-                        </div>
+                        <div class="stat"><span class="label">Fee</span><strong id="pFee"></strong></div>
+                        <div class="stat"><span class="label">Working Days</span><strong id="pDays"></strong></div>
+                        <div class="stat"><span class="label">Hours</span><strong id="pHours"></strong></div>
                     </div>
-
-                    <h3>
-                        Sample appointment slots (Nov 28, 2026)
-                    </h3>
-
+                    <div class="page-head">
+                        <h3 id="pSlotsTitle">Appointment slots</h3>
+                        <input type="date" id="pDate" aria-label="Choose a date">
+                    </div>
                     <div class="table-wrap">
                         <table>
-                            <thead>
-                                <tr>
-                                    <th>
-                                        Time Slot
-                                    </th>
-                                    <th>
-                                        Status
-                                    </th>
-                                    <th>
-                                        Action
-                                    </th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>
-                                        09:30 AM
-                                    </td>
-                                    <td>
-                                        <span class="badge badge-danger">
-                                            Booked
-                                        </span>
-                                    </td>
-                                    <td>
-                                        Unavailable
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        10:00 AM
-                                    </td>
-                                    <td>
-                                        <span class="badge badge-danger">
-                                            Booked
-                                        </span>
-                                    </td>
-                                    <td>
-                                        Unavailable
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        10:30 AM
-                                    </td>
-                                    <td>
-                                        <span class="badge badge-success">
-                                            Available
-                                        </span>
-                                    </td>
-                                    <td>
-                                        <a class="btn btn-primary btn-sm" href="booking.html?doctor=omar">
-                                            Book slot
-                                        </a>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        11:00 AM
-                                    </td>
-                                    <td>
-                                        <span class="badge badge-success">
-                                            Available
-                                        </span>
-                                    </td>
-                                    <td>
-                                        <a class="btn btn-primary btn-sm" href="booking.html?doctor=omar">
-                                            Book slot
-                                        </a>
-                                    </td>
-                                </tr>
-                            </tbody>
+                            <thead><tr><th>Time Slot</th><th>Status</th><th>Action</th></tr></thead>
+                            <tbody id="pSlots"></tbody>
                         </table>
                     </div>
                 </section>
-
                 <aside class="card">
-                    <h3>
-                        Book with Dr. Omar
-                    </h3>
-
-                    <p class="muted small">
-                        Choose a date and free time slot on the booking page.
-                    </p>
-                    <a class="btn btn-primary btn-sm" href="booking.html?doctor=omar">
-                        Book now
-                    </a>
+                    <h3 id="pBookTitle">Book now</h3>
+                    <p class="muted small">Choose a date and free time slot on the booking page.</p>
+                    <a class="btn btn-primary btn-sm" id="pBookBtn" href="booking.html">Book now</a>
                 </aside>
+            </div>
             </div>
         </main>
 

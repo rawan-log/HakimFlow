@@ -61,151 +61,43 @@
         <main class="container">
             <div class="page-head">
                 <div>
-                    <h1>
-                        Welcome back
-                    </h1>
-
-                    <p class="muted">
-                        Manage your upcoming visits and book new appointments.
-                    </p>
+                    <h1 id="welcome">Welcome back</h1>
+                    <p class="muted">Manage your upcoming visits and book new appointments.</p>
                 </div>
-                <a class="btn btn-primary btn-sm" href="doctors.html">
-                    + Book new appointment
-                </a>
+                <a class="btn btn-primary btn-sm" href="doctors.html">+ Book new appointment</a>
             </div>
-
             <div class="grid grid-3 mb">
-                <div class="card stat">
-                    <span class="num">
-                        2
-                    </span>
-                    <span class="label">
-                        Upcoming appointments
-                    </span>
-                </div>
-
-                <div class="card stat">
-                    <span class="num">
-                        4
-                    </span>
-                    <span class="label">
-                        Completed visits
-                    </span>
-                </div>
-
-                <div class="card stat">
-                    <span class="num">
-                        4
-                    </span>
-                    <span class="label">
-                        Available specialties
-                    </span>
-                </div>
+                <div class="card stat"><span class="num" id="statUpcoming">0</span><span class="label">Upcoming appointments</span></div>
+                <div class="card stat"><span class="num" id="statCompleted">0</span><span class="label">Completed visits</span></div>
+                <div class="card stat"><span class="num" id="statSpecialties">0</span><span class="label">Available specialties</span></div>
             </div>
-
             <div class="two-col">
                 <section class="card mb">
-                    <h2>
-                        Upcoming appointments
-                    </h2>
-
+                    <h2>Upcoming appointments</h2>
                     <div class="table-wrap">
                         <table>
-                            <thead>
-                                <tr>
-                                    <th>
-                                        Doctor
-                                    </th>
-                                    <th>
-                                        Date
-                                    </th>
-                                    <th>
-                                        Time
-                                    </th>
-                                    <th>
-                                        Actions
-                                    </th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>
-                                        Dr. Omar El-Masry
-                                        <br>
-                                        <span class="muted small">
-                                            Cardiology
-                                        </span>
-                                    </td>
-                                    <td>
-                                        Nov 28, 2026
-                                    </td>
-                                    <td>
-                                        10:30 AM
-                                    </td>
-                                    <td>
-                                        <a class="btn btn-outline btn-sm" href="booking.html">
-                                            Reschedule
-                                        </a>
-                                        <a class="btn btn-danger-outline btn-sm" href="my-appointments.html#history">
-                                            Cancel
-                                        </a>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        Dr. Habiba Tarek
-                                        <br>
-                                        <span class="muted small">
-                                            Dermatology
-                                        </span>
-                                    </td>
-                                    <td>
-                                        Dec 02, 2026
-                                    </td>
-                                    <td>
-                                        01:00 PM
-                                    </td>
-                                    <td>
-                                        <a class="btn btn-outline btn-sm" href="booking.html">
-                                            Reschedule
-                                        </a>
-                                        <a class="btn btn-danger-outline btn-sm" href="my-appointments.html#history">
-                                            Cancel
-                                        </a>
-                                    </td>
-                                </tr>
-                            </tbody>
+                            <thead><tr><th>Doctor</th><th>Date</th><th>Time</th><th>Actions</th></tr></thead>
+                            <tbody id="upcomingBody"></tbody>
                         </table>
                     </div>
-                    <a class="btn btn-outline btn-sm" href="my-appointments.html">
-                        View all
-                    </a>
+                    <a class="btn btn-outline btn-sm" href="my-appointments.html">View all</a>
                 </section>
-
-                <section class="card mb">
-                    <h2>
-                        Browse by specialty
-                    </h2>
-
-                    <p class="muted small">
-                        Jump straight to doctors in a department:
-                    </p>
-
-                    <div class="row">
-                        <a class="btn btn-outline btn-sm" href="cardiology.html">
-                            Cardiology
-                        </a>
-                        <a class="btn btn-outline btn-sm" href="dermatology.html">
-                            Dermatology
-                        </a>
-                        <a class="btn btn-outline btn-sm" href="pediatrics.html">
-                            Pediatrics
-                        </a>
-                        <a class="btn btn-outline btn-sm" href="orthopedics.html">
-                            Orthopedics
-                        </a>
-                    </div>
-                </section>
+                <div>
+                    <section class="card mb">
+                        <h2>Browse by specialty</h2>
+                        <p class="muted small">Jump straight to doctors in a department:</p>
+                        <div class="row">
+                            <a class="btn btn-outline btn-sm" href="cardiology.html">Cardiology</a>
+                            <a class="btn btn-outline btn-sm" href="dermatology.html">Dermatology</a>
+                            <a class="btn btn-outline btn-sm" href="pediatrics.html">Pediatrics</a>
+                            <a class="btn btn-outline btn-sm" href="orthopedics.html">Orthopedics</a>
+                        </div>
+                    </section>
+                    <section class="card mb">
+                        <h2>Email notifications</h2>
+                        <ul id="mailList" class="small"></ul>
+                    </section>
+                </div>
             </div>
         </main>
 

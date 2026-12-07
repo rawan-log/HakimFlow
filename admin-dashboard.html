@@ -52,258 +52,49 @@
         <main class="container">
             <div class="page-head">
                 <div>
-                    <h1>
-                        Admin dashboard
-                    </h1>
-
-                    <p class="muted">
-                        Manage doctors, patient records, and all appointments.
-                    </p>
+                    <h1>Admin dashboard</h1>
+                    <p class="muted">Manage doctors, patient records, and all appointments.</p>
                 </div>
             </div>
-
+            <div class="alert hidden" id="adminMsg" role="alert"></div>
             <section class="card mb">
-                <h2>
-                    Add / Update doctor
-                </h2>
-
-                <form action="#doctors-list" class="form-row">
-                    <div class="form-group">
-                        <label for="dName">
-                            Doctor name
-                        </label>
-                        <input
-                            id="dName"
-                            placeholder="Dr. Youssef Adel"
-                            type="text"
-                        >
+                <h2>Add / Update doctor</h2>
+                <form class="form-row" id="doctorForm" novalidate>
+                    <div class="form-group"><label for="dName">Doctor name</label><input id="dName" placeholder="Dr. Youssef Adel" type="text"></div>
+                    <div class="form-group"><label for="dSpec">Specialty</label><select id="dSpec"></select></div>
+                    <div class="form-group"><label for="dFee">Consultation fee (EGP)</label><input id="dFee" placeholder="400" type="number" min="1"></div>
+                    <div class="form-group"><label for="dExp">Years of experience</label><input id="dExp" placeholder="10" type="number" min="0"></div>
+                    <div class="form-group"><label for="dDays">Working days</label><select id="dDays"></select></div>
+                    <div class="form-group"><label>Working hours</label>
+                        <div class="row"><input id="dStart" type="time" value="09:00" aria-label="Start time"><input id="dEnd" type="time" value="15:00" aria-label="End time"></div>
                     </div>
-
-                    <div>
-                        <label for="dSpec">
-                            Specialty
-                        </label>
-                        <select id="dSpec">
-                            <option>
-                                Cardiology
-                            </option>
-                            <option>
-                                Dermatology
-                            </option>
-                            <option>
-                                Pediatrics
-                            </option>
-                            <option>
-                                Orthopedics
-                            </option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="dFee">
-                            Consultation fee (EGP)
-                        </label>
-                        <input
-                            id="dFee"
-                            placeholder="400"
-                            type="number"
-                        >
-                    </div>
-
-                    <div>
-                        <label>
-                            Action
-                        </label>
-                        <button class="btn btn-primary btn-block">
-                            Save doctor
-                        </button>
+                    <div class="row">
+                        <button class="btn btn-primary" id="saveBtn">Save doctor</button>
+                        <button class="btn btn-outline hidden" id="cancelEdit" type="button">Cancel edit</button>
                     </div>
                 </form>
             </section>
-
-            <div id="doctors-list">
-                <section class="card mb">
-                    <h2>
-                        Doctors
-                    </h2>
-
-                    <div class="table-wrap">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>
-                                        Name
-                                    </th>
-                                    <th>
-                                        Specialty
-                                    </th>
-                                    <th>
-                                        Fee
-                                    </th>
-                                    <th>
-                                        Actions
-                                    </th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>
-                                        Dr. Omar El-Masry
-                                    </td>
-                                    <td>
-                                        Cardiology
-                                    </td>
-                                    <td>
-                                        450 EGP
-                                    </td>
-                                    <td>
-                                        <a class="btn btn-outline btn-sm" href="#dName">
-                                            Edit
-                                        </a>
-                                        <a class="btn btn-danger-outline btn-sm" href="#doctors-list">
-                                            Delete
-                                        </a>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        Dr. Habiba Tarek
-                                    </td>
-                                    <td>
-                                        Dermatology
-                                    </td>
-                                    <td>
-                                        350 EGP
-                                    </td>
-                                    <td>
-                                        <a class="btn btn-outline btn-sm" href="#dName">
-                                            Edit
-                                        </a>
-                                        <a class="btn btn-danger-outline btn-sm" href="#doctors-list">
-                                            Delete
-                                        </a>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </section>
-            </div>
-
-            <div class="grid grid-2">
-                <section class="card mb">
-                    <h2>
-                        Patient records
-                    </h2>
-
-                    <div class="table-wrap">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>
-                                        Name
-                                    </th>
-                                    <th>
-                                        Phone
-                                    </th>
-                                    <th>
-                                        Action
-                                    </th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>
-                                        Sara Ahmed
-                                    </td>
-                                    <td>
-                                        0100-555-0192
-                                    </td>
-                                    <td>
-                                        <a class="btn btn-danger-outline btn-sm" href="#doctors-list">
-                                            Delete
-                                        </a>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        Heba Youssef
-                                    </td>
-                                    <td>
-                                        0111-444-5566
-                                    </td>
-                                    <td>
-                                        <a class="btn btn-danger-outline btn-sm" href="#doctors-list">
-                                            Delete
-                                        </a>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </section>
-
-                <section class="card mb">
-                    <h2>
-                        All appointments
-                    </h2>
-
-                    <div class="table-wrap">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>
-                                        Patient
-                                    </th>
-                                    <th>
-                                        Doctor
-                                    </th>
-                                    <th>
-                                        Status
-                                    </th>
-                                    <th>
-                                        Action
-                                    </th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>
-                                        Sara Ahmed
-                                    </td>
-                                    <td>
-                                        Dr. Omar El-Masry
-                                    </td>
-                                    <td>
-                                        Confirmed
-                                    </td>
-                                    <td>
-                                        <a class="btn btn-danger-outline btn-sm" href="#doctors-list">
-                                            Delete
-                                        </a>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        Heba Youssef
-                                    </td>
-                                    <td>
-                                        Dr. Habiba Tarek
-                                    </td>
-                                    <td>
-                                        Confirmed
-                                    </td>
-                                    <td>
-                                        <a class="btn btn-danger-outline btn-sm" href="#doctors-list">
-                                            Delete
-                                        </a>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </section>
-            </div>
+            <section class="card mb">
+                <h2>Doctors</h2>
+                <div class="table-wrap"><table>
+                    <thead><tr><th>Name</th><th>Specialty</th><th>Fee</th><th>Actions</th></tr></thead>
+                    <tbody id="adminDoctors"></tbody>
+                </table></div>
+            </section>
+            <section class="card mb">
+                <h2>Patient records</h2>
+                <div class="table-wrap"><table>
+                    <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Action</th></tr></thead>
+                    <tbody id="adminPatients"></tbody>
+                </table></div>
+            </section>
+            <section class="card mb">
+                <h2>All appointments</h2>
+                <div class="table-wrap"><table>
+                    <thead><tr><th>Patient</th><th>Doctor</th><th>Date</th><th>Time</th><th>Status</th><th>Actions</th></tr></thead>
+                    <tbody id="adminAppts"></tbody>
+                </table></div>
+            </section>
         </main>
 
         <footer class="footer">
