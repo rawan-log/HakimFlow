@@ -353,7 +353,7 @@ function renderPatientViews() {
   const upcoming = mine.filter(isUpcoming), history = mine.filter(a => !isUpcoming(a)).reverse();
   if (byId('upcomingBody')) {
     const full = !!byId('historyBody');   // my-appointments.html has a Specialty + Status column set
-    byId('upcomingBody').innerHTML = upcoming.length ? upcoming.map(a => patientApptRow(a, full, full)).join('') : empty(full ? 6 : 4, 'No upcoming appointments. <a href="doctors.html">Book one now</a>.');
+    byId('upcomingBody').innerHTML = upcoming.length ? upcoming.map(a => patientApptRow(a, full, full)).join('') : empty(full ? 6 : 4, 'No upcoming appointments. <a href="booking.html">Book one now</a>.');
   }
   if (byId('historyBody')) byId('historyBody').innerHTML = history.length
     ? history.map(a => { const d = findDoctor(a.doctorId) || {name: 'Unknown doctor', specialty: '—'};
